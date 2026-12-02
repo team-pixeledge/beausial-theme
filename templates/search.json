@@ -23,7 +23,7 @@
             "letter_spacing": "normal",
             "case": "uppercase",
             "wrap": "pretty",
-            "text": "Search results",
+            "text": "<h1>Search results</h1>",
             "read_only": true,
             "alignment": "center",
             "show_alignment": true,

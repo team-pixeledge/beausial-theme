@@ -467,7 +467,7 @@ search = load('templates/search.json')
 for sec in search['sections'].values():
     cream(sec)
 search['sections']['search']['blocks']['heading']['settings'].update({
-    'text': 'Search results', 'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1.5rem',
+    'text': '<h1>Search results</h1>', 'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1.5rem',
     'case': 'uppercase', 'alignment': 'center'})
 style_cards(search['sections']['main']['blocks']['product-card'])
 save('templates/search.json', search)
