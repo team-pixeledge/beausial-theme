@@ -18,7 +18,9 @@ def read(name): return (SRC / name).read_text()
 def write(name, markup, css, js, schema):
     body = markup.strip() + '\n\n<style>\n' + css.strip() + '\n</style>\n'
     if js.strip():
-        body += '\n<script>\n' + js.strip() + '\n</script>\n'
+        # defer: run after the HTML is parsed, so the header doesn't stall the parser
+        # after parsing on a normal page load; straight away when the theme editor re-renders it
+        body += "\n<script>\n(function (run) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run(); })(function () {\n" + js.strip() + "\n});\n</script>\n"
     body += '\n{% schema %}\n' + schema.strip() + '\n{% endschema %}\n'
     (OUT / name).write_text(body)
     print('wrote', name, len(body))

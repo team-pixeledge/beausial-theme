@@ -203,6 +203,7 @@
 </style>
 
 <script>
+(function (run) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run(); })(function () {
 (function () {
     var root = document.getElementById('cs-{{ section.id }}');
     if (!root) return;
@@ -421,6 +422,7 @@
     window.addEventListener('load', measure);
     play();
   })();
+});
 </script>
 
 {% schema %}
