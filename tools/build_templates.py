@@ -497,3 +497,61 @@ fb['about']['blocks']['contact_heading']['settings'].update({'type_preset': 'cus
 fb['about']['blocks']['contact_text']['settings']['text'] = fb['about']['blocks']['contact_text']['settings']['text'].replace('Phone:', '<strong>Phone:</strong>').replace('WhatsApp:', '<strong>WhatsApp:</strong>').replace('Email:', '<strong>Email:</strong>')
 fb['signup']['blocks']['signup_heading']['settings'].update(heading_style)
 save('sections/footer-group.json', footer_group)
+
+# ----------------------------------------------------------------------------- theme comparison page
+# Figures: Google Lighthouse 12.8.2, median of 3 runs per page, 2 Dec 2026 (scratchpad lh3).
+def blk(type_, **settings):
+    return {'type': type_, 'settings': settings}
+
+
+cmp_blocks = [
+    ('h_speed', blk('heading', kicker='01 · Speed score', title='Faster where shoppers are: on the phone',
+                    text='<p>Google scores page speed out of 100. 90 and above is "good", the range GTmetrix grades A.</p>')),
+    ('g_m_home', blk('gauge', label='Home page · phone', live_score=69, new_score=90)),
+    ('g_m_pdp', blk('gauge', label='Product page · phone', live_score=78, new_score=86)),
+    ('g_d_home', blk('gauge', label='Home page · desktop', live_score=81, new_score=96)),
+    ('g_d_pdp', blk('gauge', label='Product page · desktop', live_score=99, new_score=98)),
+    ('h_time', blk('heading', kicker='02 · Loading', title='The sale banner shows 6 seconds sooner',
+                   text='<p>On a phone, the live home page shows its first content quickly, then keeps shoppers waiting for the main banner. The proposed theme loads the banners that are on the first screen first.</p>')),
+    ('t_home', blk('timeline', label='Home page on a phone', axis=10, live_first=2.3, live_main=9.0, new_first=2.5, new_main=2.9)),
+    ('t_pdp', blk('timeline', label='Product page on a phone', axis=10, live_first=1.8, live_main=4.5, new_first=2.1, new_main=3.6)),
+    ('h_hood', blk('heading', kicker='03 · Under the hood', title='Lighter pages, no freezing')),
+    ('m_lcp_home', blk('metric', label='Main banner appears (home, phone)', help='The moment the biggest image on the first screen is shown.',
+                       live_value=9.0, new_value=2.9, unit=' s', lower_is_better=True)),
+    ('m_lcp_pdp', blk('metric', label='Product photo appears (product page, phone)', live_value=4.5, new_value=3.6, unit=' s', lower_is_better=True)),
+    ('m_tbt', blk('metric', label='Time the page is frozen (home, phone)', help='While scripts run, taps and scrolls are ignored.',
+                  live_value=125, new_value=6, unit=' ms', lower_is_better=True)),
+    ('m_dom', blk('metric', label='Page elements the phone has to build (home)', help='Product cards now carry 2 photos (main + hover) instead of up to 6.',
+                  live_value=4481, new_value=3342, unit='', lower_is_better=True)),
+    ('m_kb', blk('metric', label='Product page download size (phone)', live_value=3606, new_value=2737, unit=' KB', lower_is_better=True)),
+    ('h_look', blk('heading', kicker='04 · Design', title='Same Beausial look, line for line',
+                   text='<p>Drag the slider: the proposed theme keeps every section, colour, font, banner and menu.</p>')),
+    ('s_home', blk('slider', live_image=img('tc-live-home.jpg'), new_image=img('tc-new-home.jpg'), live_alt='Live home page on a phone',
+                   new_alt='Proposed home page on a phone', caption='Home page, first screen on a phone')),
+    ('s_pdp', blk('slider', live_image=img('tc-live-product.jpg'), new_image=img('tc-new-product.jpg'), live_alt='Live product page on a phone',
+                  new_alt='Proposed product page on a phone', caption='Product page, first screen on a phone')),
+    ('h_why', blk('heading', kicker='05 · Why switch', title='Why use the proposed theme',
+                  text='<p>Nothing your customers know changes. What changes is how fast they see it, and how safely the store can be updated.</p>')),
+    ('c_why', blk('checklist', same_title='Stays the same',
+                  same_items='<ul><li>Design, colours (#E91B0B red), fonts and logo</li><li>All home sections: category circles, banners, Trending, Shop by Concern, Why Beausial</li><li>Product page: % OFF price, trust icons, 5% banner, FAQs</li><li>Menus, footer, collections, search and cart pages</li><li>Your apps: Judge.me reviews, Foxr side cart, WhatsApp button</li><li>Products, prices, checkout and Cash on Delivery</li></ul>',
+                  better_title='Improved',
+                  better_items='<ul><li>Main banner on phones 9.0 s → 2.9 s: more shoppers see the sale before leaving</li><li>Phone speed score 69 → 90 (home), 78 → 86 (product)</li><li>Page no longer freezes while loading (125 ms → 6 ms)</li><li>Lighter product cards and pages (product page about 0.9 MB smaller)</li><li>No extra Google Fonts download: category labels use the theme font</li><li>One clean theme kept in GitHub: every change recorded and reversible (live theme is "Copy of Copy of Horizon")</li><li>Banners, links and texts of the custom sections editable in the theme editor</li></ul>')),
+    ('n_method', blk('note', text='<p><strong>How this was measured:</strong> Google Lighthouse 12.8 on 2 Dec 2026, median of 3 runs per page (phone: Google\'s slow-4G mobile test; desktop: Google\'s desktop test). Live = beausial.com, proposed = the same products and content on the demo store.</p><p><strong>Please note:</strong> the demo store does not have the three apps installed yet (Judge.me, Foxr cart drawer, WhatsApp button); the live site does. We will re-measure once they are installed. The demo store is password-protected, which makes its server slightly slower than the live one. The home page download size is about the same on both (3.1–3.3 MB), much of it Shopify\'s own checkout preloading.</p>')),
+]
+compare = {
+    'sections': {
+        'main': {
+            'type': 'theme-comparison',
+            'blocks': {k: v for k, v in cmp_blocks},
+            'block_order': [k for k, _ in cmp_blocks],
+            'settings': {
+                'eyebrow': 'Beausial · theme proposal',
+                'title': 'Live theme vs proposed theme',
+                'intro': '<p>The same Beausial store, rebuilt on a lighter set-up of your Horizon theme. Here is what changes for your shoppers, measured, side by side.</p>',
+                'live_label': 'Live theme', 'new_label': 'Proposed theme',
+            },
+        },
+    },
+    'order': ['main'],
+}
+save('templates/page.compare.json', compare)

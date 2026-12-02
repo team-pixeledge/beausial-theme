@@ -1,0 +1,361 @@
+{%- comment -%}
+  Beausial: "Live theme vs proposed theme" comparison page. Every number and image is a
+  block setting, so it can be updated after each measurement without touching code.
+  Blocks: heading, gauge (score circles), metric (paired bars), timeline (loading bars),
+  slider (before/after image), checklist (two columns), note (small print).
+{%- endcomment -%}
+<div class="tc" id="tc-{{ section.id }}">
+  <header class="tc__hero">
+    {%- if section.settings.eyebrow != blank -%}<p class="tc__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 class="tc__title">{{ section.settings.title }}</h1>
+    {%- if section.settings.intro != blank -%}<div class="tc__intro">{{ section.settings.intro }}</div>{%- endif -%}
+    <div class="tc__legend" aria-hidden="true">
+      <span><i class="tc__dot tc__dot--live"></i>{{ section.settings.live_label }}</span>
+      <span><i class="tc__dot tc__dot--new"></i>{{ section.settings.new_label }}</span>
+    </div>
+  </header>
+
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'heading' -%}
+        <h2 class="tc__h2" {{ block.shopify_attributes }}>
+          {%- if block.settings.kicker != blank -%}<span class="tc__kicker">{{ block.settings.kicker }}</span>{%- endif -%}
+          {{ block.settings.title }}
+        </h2>
+        {%- if block.settings.text != blank -%}<div class="tc__lead">{{ block.settings.text }}</div>{%- endif -%}
+
+      {%- when 'gauge' -%}
+        {%- liquid
+          assign live = block.settings.live_score
+          assign new = block.settings.new_score
+          assign diff = new | minus: live
+        -%}
+        <div class="tc__gauges" {{ block.shopify_attributes }}>
+          <p class="tc__gauge-title">{{ block.settings.label }}</p>
+          <div class="tc__gauge-row">
+            {%- for pair in (1..2) -%}
+              {%- if pair == 1 -%}{%- assign score = live -%}{%- assign who = section.settings.live_label -%}{%- assign mod = 'live' -%}
+              {%- else -%}{%- assign score = new -%}{%- assign who = section.settings.new_label -%}{%- assign mod = 'new' -%}{%- endif -%}
+              {%- liquid
+                assign grade = 'poor'
+                if score >= 90
+                  assign grade = 'good'
+                elsif score >= 50
+                  assign grade = 'ok'
+                endif
+                assign dash = score | times: 2.639
+              -%}
+              <figure class="tc__gauge tc__gauge--{{ grade }} tc__gauge--{{ mod }}">
+                <svg viewBox="0 0 100 100" role="img" aria-label="{{ who }}: {{ score }} out of 100">
+                  <circle class="tc__gauge-track" cx="50" cy="50" r="42"></circle>
+                  <circle class="tc__gauge-fill" cx="50" cy="50" r="42" style="--dash: {{ dash }};"></circle>
+                  <text x="50" y="57" text-anchor="middle">{{ score }}</text>
+                </svg>
+                <figcaption>{{ who }}</figcaption>
+              </figure>
+            {%- endfor -%}
+          </div>
+          {%- if diff != 0 -%}
+            <p class="tc__delta{% if diff > 0 %} tc__delta--up{% else %} tc__delta--down{% endif %}">
+              {%- if diff > 0 -%}+{%- endif -%}{{ diff }} points
+            </p>
+          {%- endif -%}
+        </div>
+
+      {%- when 'metric' -%}
+        {%- liquid
+          assign live = block.settings.live_value | times: 1.0
+          assign new = block.settings.new_value | times: 1.0
+          assign top = live
+          if new > top
+            assign top = new
+          endif
+          if top == 0
+            assign top = 1
+          endif
+          assign live_w = live | divided_by: top | times: 100 | round: 1
+          assign new_w = new | divided_by: top | times: 100 | round: 1
+          assign better = false
+          if block.settings.lower_is_better and new < live
+            assign better = true
+          elsif block.settings.lower_is_better == false and new > live
+            assign better = true
+          endif
+          assign change = 0
+          if live > 0
+            assign change = new | minus: live | divided_by: live | times: 100 | round | abs
+          endif
+        -%}
+        <div class="tc__metric" {{ block.shopify_attributes }}>
+          <div class="tc__metric-head">
+            <p class="tc__metric-label">{{ block.settings.label }}</p>
+            {%- if change > 0 -%}
+              <span class="tc__chip{% if better %} tc__chip--good{% else %} tc__chip--bad{% endif %}">
+                {%- if block.settings.lower_is_better -%}{%- if new < live -%}{{ change }}% less{%- else -%}{{ change }}% more{%- endif -%}{%- else -%}{%- if new > live -%}{{ change }}% higher{%- else -%}{{ change }}% lower{%- endif -%}{%- endif -%}
+              </span>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.help != blank -%}<p class="tc__metric-help">{{ block.settings.help }}</p>{%- endif -%}
+          <div class="tc__bar tc__bar--live"><span style="--w: {{ live_w }}%;"></span><b>{{ block.settings.live_value }}{{ block.settings.unit }}</b></div>
+          <div class="tc__bar tc__bar--new"><span style="--w: {{ new_w }}%;"></span><b>{{ block.settings.new_value }}{{ block.settings.unit }}</b></div>
+        </div>
+
+      {%- when 'timeline' -%}
+        {%- liquid
+          assign axis = block.settings.axis | times: 1.0
+          assign lf = block.settings.live_first | times: 100.0 | divided_by: axis | at_most: 100
+          assign lm = block.settings.live_main | times: 100.0 | divided_by: axis | at_most: 100
+          assign nf = block.settings.new_first | times: 100.0 | divided_by: axis | at_most: 100
+          assign nm = block.settings.new_main | times: 100.0 | divided_by: axis | at_most: 100
+        -%}
+        <div class="tc__timeline" {{ block.shopify_attributes }}>
+          <p class="tc__gauge-title">{{ block.settings.label }}</p>
+          {%- for row in (1..2) -%}
+            {%- if row == 1 -%}{%- assign f = lf -%}{%- assign m = lm -%}{%- assign fs = block.settings.live_first -%}{%- assign ms = block.settings.live_main -%}{%- assign who = section.settings.live_label -%}{%- assign mod = 'live' -%}
+            {%- else -%}{%- assign f = nf -%}{%- assign m = nm -%}{%- assign fs = block.settings.new_first -%}{%- assign ms = block.settings.new_main -%}{%- assign who = section.settings.new_label -%}{%- assign mod = 'new' -%}{%- endif -%}
+            <div class="tc__tl-row tc__tl-row--{{ mod }}">
+              <span class="tc__tl-who">{{ who }}</span>
+              <div class="tc__tl-track" role="img" aria-label="{{ who }}: first content at {{ fs }} s, main image at {{ ms }} s">
+                <span class="tc__tl-wait" style="--w: {{ f }}%;"></span>
+                <span class="tc__tl-load" style="--l: {{ f }}%; --w: {{ m | minus: f }}%;"></span>
+                <span class="tc__tl-mark" style="--l: {{ m }}%;"><b>{{ ms }} s</b></span>
+              </div>
+            </div>
+          {%- endfor -%}
+          <div class="tc__tl-axis" aria-hidden="true">
+            {%- assign ticks = block.settings.axis -%}
+            {%- for t in (0..ticks) -%}<span style="--l: {{ t | times: 100.0 | divided_by: axis }}%;">{{ t }}s</span>{%- endfor -%}
+          </div>
+          <div class="tc__tl-key" aria-hidden="true">
+            <span><i class="tc__tl-k tc__tl-k--wait"></i>Blank screen</span>
+            <span><i class="tc__tl-k tc__tl-k--load"></i>Page drawing in</span>
+            <span><i class="tc__tl-k tc__tl-k--done"></i>Main image shown</span>
+          </div>
+        </div>
+
+      {%- when 'slider' -%}
+        <figure class="tc__slider" {{ block.shopify_attributes }} style="--pos: 50%;">
+          <div class="tc__slider-frame">
+            {%- if block.settings.new_image -%}
+              {{ block.settings.new_image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1200', sizes: '(max-width: 749px) 92vw, 600px', loading: 'lazy', class: 'tc__slider-img', alt: block.settings.new_alt }}
+            {%- endif -%}
+            <div class="tc__slider-top">
+              {%- if block.settings.live_image -%}
+                {{ block.settings.live_image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1200', sizes: '(max-width: 749px) 92vw, 600px', loading: 'lazy', class: 'tc__slider-img', alt: block.settings.live_alt }}
+              {%- endif -%}
+            </div>
+            <span class="tc__slider-tag tc__slider-tag--live">{{ section.settings.live_label }}</span>
+            <span class="tc__slider-tag tc__slider-tag--new">{{ section.settings.new_label }}</span>
+            <span class="tc__slider-handle" aria-hidden="true"></span>
+            <input class="tc__slider-input" type="range" min="0" max="100" value="50" aria-label="Drag to compare {{ section.settings.live_label }} and {{ section.settings.new_label }}">
+          </div>
+          {%- if block.settings.caption != blank -%}<figcaption>{{ block.settings.caption }}</figcaption>{%- endif -%}
+        </figure>
+
+      {%- when 'checklist' -%}
+        <div class="tc__check" {{ block.shopify_attributes }}>
+          <div class="tc__check-col">
+            <p class="tc__check-title">{{ block.settings.same_title }}</p>
+            <div class="tc__check-list tc__check-list--same">{{ block.settings.same_items }}</div>
+          </div>
+          <div class="tc__check-col tc__check-col--new">
+            <p class="tc__check-title">{{ block.settings.better_title }}</p>
+            <div class="tc__check-list tc__check-list--better">{{ block.settings.better_items }}</div>
+          </div>
+        </div>
+
+      {%- when 'note' -%}
+        <div class="tc__note" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('tc-{{ section.id }}');
+    if (!root) return;
+    root.querySelectorAll('.tc__slider').forEach(function (fig) {
+      var input = fig.querySelector('.tc__slider-input');
+      if (!input) return;
+      input.addEventListener('input', function () { fig.style.setProperty('--pos', input.value + '%'); });
+    });
+    // fill the gauges / bars once they scroll into view
+    if (!('IntersectionObserver' in window)) { root.classList.add('is-in'); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    root.querySelectorAll('.tc__gauges, .tc__metric').forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+{% stylesheet %}
+  .tc { --tc-live: #8a8a8a; --tc-new: #e91b0b; --tc-good: #0a8f4d; --tc-ok: #e8a317; --tc-poor: #d93025; --tc-ink: #111; --tc-cream: #fff9ec;
+    max-width: 1100px; margin: 0 auto; padding: 24px 16px 56px; color: var(--tc-ink); }
+  .tc__hero { text-align: center; padding: 28px 16px 32px; background: var(--tc-cream); border-radius: 16px; margin-bottom: 32px; }
+  .tc__eyebrow { margin: 0 0 8px; font-family: var(--font-accent--family); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tc-new); font-size: .8rem; }
+  .tc__title { margin: 0; font-family: var(--font-heading--family); font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.1; text-transform: uppercase; }
+  .tc__intro { max-width: 46rem; margin: 12px auto 0; font-size: 1rem; line-height: 1.5; }
+  .tc__intro p { margin: 0; }
+  .tc__legend { display: flex; justify-content: center; gap: 20px; margin-top: 18px; font-size: .9rem; font-weight: 600; }
+  .tc__legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .tc__dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .tc__dot--live { background: var(--tc-live); } .tc__dot--new { background: var(--tc-new); }
+
+  .tc__h2 { margin: 44px 0 6px; font-family: var(--font-heading--family); font-size: clamp(1.35rem, 3vw, 1.9rem); text-transform: uppercase; line-height: 1.15; }
+  .tc__kicker { display: block; font-family: var(--font-accent--family); color: var(--tc-new); font-size: .8rem; letter-spacing: .08em; margin-bottom: 4px; }
+  .tc__lead { margin: 0 0 18px; max-width: 48rem; line-height: 1.5; }
+  .tc__lead p { margin: 0; }
+
+  .tc__gauges { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; box-sizing: border-box; width: 100%; margin: 8px 0; padding: 20px 16px; border: 1px solid #e6e6e6; border-radius: 16px; background: #fff; }
+  @media (min-width: 900px) { .tc__gauges { width: calc(50% - 8px); } .tc__gauges + .tc__gauges { margin-left: 12px; } }
+  .tc__gauge-title { margin: 0 0 12px; font-weight: 700; text-align: center; }
+  .tc__gauge-row { display: flex; gap: 28px; justify-content: center; }
+  .tc__gauge { margin: 0; text-align: center; width: 128px; }
+  .tc__gauge svg { width: 128px; height: 128px; transform: rotate(-90deg); }
+  .tc__gauge text { transform: rotate(90deg); transform-origin: 50% 50%; font-size: 28px; font-weight: 700; font-family: var(--font-heading--family); fill: currentColor; }
+  .tc__gauge-track { fill: none; stroke: #eee; stroke-width: 9; }
+  .tc__gauge-fill { fill: none; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 264; transition: stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1); }
+  .is-in .tc__gauge-fill, .tc.is-in .tc__gauge-fill { stroke-dasharray: var(--dash) 264; }
+  .tc__gauge--good { color: var(--tc-good); } .tc__gauge--ok { color: var(--tc-ok); } .tc__gauge--poor { color: var(--tc-poor); }
+  .tc__gauge-fill { stroke: currentColor; }
+  .tc__gauge figcaption { margin-top: 6px; font-size: .85rem; font-weight: 600; color: var(--tc-ink); }
+  .tc__delta { margin: 10px 0 0; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
+  .tc__delta--up { background: #e7f6ee; color: var(--tc-good); } .tc__delta--down { background: #fdecea; color: var(--tc-poor); }
+
+  .tc__metric { padding: 16px; border: 1px solid #e6e6e6; border-radius: 14px; margin: 12px 0; background: #fff; }
+  .tc__metric-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tc__metric-label { margin: 0; font-weight: 700; }
+  .tc__metric-help { margin: 2px 0 10px; font-size: .85rem; opacity: .75; }
+  .tc__chip { font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+  .tc__chip--good { background: #e7f6ee; color: var(--tc-good); } .tc__chip--bad { background: #fdecea; color: var(--tc-poor); }
+  .tc__bar { position: relative; display: flex; align-items: center; gap: 10px; height: 30px; margin-top: 8px; }
+  .tc__bar span { display: block; height: 100%; width: 0; border-radius: 6px; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+  .tc__metric.is-in .tc__bar span, .tc.is-in .tc__bar span { width: var(--w); }
+  .tc__bar--live span { background: var(--tc-live); } .tc__bar--new span { background: var(--tc-new); }
+  .tc__bar b { font-size: .9rem; white-space: nowrap; }
+
+  .tc__timeline { margin: 16px 0; padding: 18px 16px 12px; border: 1px solid #e6e6e6; border-radius: 14px; background: #fff; }
+  .tc__tl-row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; margin-top: 12px; }
+  .tc__tl-who { font-weight: 700; font-size: .85rem; }
+  .tc__tl-row--new .tc__tl-who { color: var(--tc-new); }
+  .tc__tl-track { position: relative; height: 28px; background: #f3f3f3; border-radius: 6px; }
+  .tc__tl-wait, .tc__tl-load { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+  .tc__tl-wait { left: 0; width: var(--w); background: repeating-linear-gradient(45deg, #ddd 0 6px, #eee 6px 12px); }
+  .tc__tl-load { left: var(--l); width: var(--w); background: #c9c9c9; }
+  .tc__tl-row--new .tc__tl-load { background: #f6a49d; }
+  .tc__tl-mark { position: absolute; top: -4px; bottom: -4px; left: var(--l); width: 4px; margin-left: -2px; background: var(--tc-live); border-radius: 2px; }
+  .tc__tl-row--new .tc__tl-mark { background: var(--tc-new); }
+  .tc__tl-mark b { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-size: .8rem; white-space: nowrap; }
+  .tc__tl-axis { position: relative; height: 18px; margin: 6px 0 0 122px; font-size: .7rem; opacity: .7; }
+  .tc__tl-axis span { position: absolute; left: var(--l); transform: translateX(-50%); }
+  .tc__tl-key { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: .78rem; }
+  .tc__tl-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .tc__tl-k { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+  .tc__tl-k--wait { background: repeating-linear-gradient(45deg, #ddd 0 4px, #eee 4px 8px); }
+  .tc__tl-k--load { background: #c9c9c9; } .tc__tl-k--done { background: var(--tc-new); width: 4px; }
+  @media (max-width: 600px) { .tc__tl-row { grid-template-columns: 1fr; gap: 4px; } .tc__tl-axis { margin-left: 0; } }
+  .tc__slider { margin: 16px auto; max-width: 600px; }
+  .tc__slider-frame { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid #e6e6e6; }
+  .tc__slider-img { display: block; width: 100%; height: auto; }
+  .tc__slider-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .tc__slider-top .tc__slider-img { height: 100%; object-fit: cover; object-position: top; }
+  .tc__slider-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); pointer-events: none; }
+  .tc__slider-handle::after { content: '⇆'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; background: var(--tc-new); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .tc__slider-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .tc__slider-input:focus-visible + * , .tc__slider-input:focus-visible { outline: 3px solid var(--tc-new); }
+  .tc__slider-tag { position: absolute; top: 10px; padding: 4px 10px; border-radius: 99px; font-size: .75rem; font-weight: 700; color: #fff; pointer-events: none; }
+  .tc__slider-tag--live { left: 10px; background: rgb(0 0 0 / .7); } .tc__slider-tag--new { right: 10px; background: var(--tc-new); }
+  .tc__slider figcaption { margin-top: 8px; text-align: center; font-size: .9rem; }
+
+  .tc__check { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 16px 0; }
+  @media (min-width: 750px) { .tc__check { grid-template-columns: 1fr 1fr; } }
+  .tc__check-col { padding: 18px; border-radius: 14px; background: #f6f6f6; }
+  .tc__check-col--new { background: var(--tc-cream); border: 1px solid #f3d9a6; }
+  .tc__check-title { margin: 0 0 8px; font-weight: 800; text-transform: uppercase; font-family: var(--font-heading--family); }
+  .tc__check-list ul { list-style: none; margin: 0; padding: 0; }
+  .tc__check-list li { position: relative; padding: 6px 0 6px 28px; line-height: 1.4; }
+  .tc__check-list li::before { position: absolute; left: 0; top: 6px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #fff; }
+  .tc__check-list--same li::before { content: '='; background: var(--tc-live); }
+  .tc__check-list--better li::before { content: '✓'; background: var(--tc-good); }
+
+  .tc__note { margin-top: 28px; font-size: .8rem; opacity: .75; line-height: 1.5; }
+  .tc__note p { margin: 0 0 6px; }
+  @media (prefers-reduced-motion: reduce) { .tc__gauge-fill, .tc__bar span { transition: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Theme comparison",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Beausial · theme proposal" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Live theme vs proposed theme" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "live_label", "label": "Live label", "default": "Live theme" },
+    { "type": "text", "id": "new_label", "label": "Proposed label", "default": "Proposed theme" }
+  ],
+  "blocks": [
+    {
+      "type": "heading", "name": "Heading",
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Small text above" },
+        { "type": "text", "id": "title", "label": "Heading", "default": "Speed" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "gauge", "name": "Score circles",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Speed score (mobile)" },
+        { "type": "range", "id": "live_score", "label": "Live score", "min": 0, "max": 100, "step": 1, "default": 50 },
+        { "type": "range", "id": "new_score", "label": "Proposed score", "min": 0, "max": 100, "step": 1, "default": 90 }
+      ]
+    },
+    {
+      "type": "metric", "name": "Metric bars",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Main image shows after" },
+        { "type": "text", "id": "help", "label": "Explanation" },
+        { "type": "number", "id": "live_value", "label": "Live value", "default": 5 },
+        { "type": "number", "id": "new_value", "label": "Proposed value", "default": 2 },
+        { "type": "text", "id": "unit", "label": "Unit", "default": " s" },
+        { "type": "checkbox", "id": "lower_is_better", "label": "Lower is better", "default": true }
+      ]
+    },
+    {
+      "type": "timeline", "name": "Loading timeline",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "How the page appears on a phone" },
+        { "type": "range", "id": "axis", "label": "Axis length (seconds)", "min": 4, "max": 15, "step": 1, "default": 10 },
+        { "type": "number", "id": "live_first", "label": "Live: first content (s)", "default": 2.3 },
+        { "type": "number", "id": "live_main", "label": "Live: main image (s)", "default": 9.0 },
+        { "type": "number", "id": "new_first", "label": "Proposed: first content (s)", "default": 2.5 },
+        { "type": "number", "id": "new_main", "label": "Proposed: main image (s)", "default": 2.9 }
+      ]
+    },
+    {
+      "type": "slider", "name": "Before / after",
+      "settings": [
+        { "type": "image_picker", "id": "live_image", "label": "Live screenshot" },
+        { "type": "text", "id": "live_alt", "label": "Live description", "default": "Live theme" },
+        { "type": "image_picker", "id": "new_image", "label": "Proposed screenshot" },
+        { "type": "text", "id": "new_alt", "label": "Proposed description", "default": "Proposed theme" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    },
+    {
+      "type": "checklist", "name": "Same vs improved",
+      "settings": [
+        { "type": "text", "id": "same_title", "label": "Left heading", "default": "Stays the same" },
+        { "type": "richtext", "id": "same_items", "label": "Left list (bullets)" },
+        { "type": "text", "id": "better_title", "label": "Right heading", "default": "Improved" },
+        { "type": "richtext", "id": "better_items", "label": "Right list (bullets)" }
+      ]
+    },
+    {
+      "type": "note", "name": "Small print",
+      "settings": [{ "type": "richtext", "id": "text", "label": "Text" }]
+    }
+  ],
+  "presets": [{ "name": "Theme comparison" }]
+}
+{% endschema %}

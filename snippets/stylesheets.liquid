@@ -1,2 +1,18 @@
 {{ 'overflow-list.css' | asset_url | preload_tag: as: 'style' }}
 {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+{%- comment -%}
+  Beausial: highlight the theme-comparison page wherever it appears in a menu
+  (header, mobile row, drawer) as a red pill. Inline, so no extra request.
+{%- endcomment -%}
+<style>
+  a[href$="/pages/theme-comparison"]:not(.tc *) {
+    background: #e91b0b;
+    color: #fff !important;
+    border-radius: 999px;
+    padding: 4px 12px !important;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  a[href$="/pages/theme-comparison"]:not(.tc *):hover { background: #c4140a; }
+  a[href$="/pages/theme-comparison"]:not(.tc *) * { color: inherit !important; }
+</style>

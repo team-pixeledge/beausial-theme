@@ -245,10 +245,33 @@ async function upsertMenu(handle, title, items) {
   }
 }
 
+// Demo store only: the "Live theme vs proposed theme" page (template page.compare),
+// linked first in the main menu; the theme shows that link as a red pill.
+const COMPARE_PAGE = { handle: 'theme-comparison', title: 'Theme Comparison', templateSuffix: 'compare' };
+
+async function importComparePage() {
+  console.log('\nComparison page');
+  const found = await gql(`query($q: String!) { pages(first: 1, query: $q) { nodes { id handle } } }`, { q: `handle:${COMPARE_PAGE.handle}` });
+  const page = found.pages.nodes.find((n) => n.handle === COMPARE_PAGE.handle);
+  const input = { title: COMPARE_PAGE.title, handle: COMPARE_PAGE.handle, templateSuffix: COMPARE_PAGE.templateSuffix, body: '', isPublished: true };
+  if (page) {
+    const d = await gql(`mutation($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }`, { id: page.id, page: input });
+    if (userErrors(d.pageUpdate, COMPARE_PAGE.handle)) console.log(`  ~ /pages/${COMPARE_PAGE.handle}`);
+  } else {
+    const d = await gql(`mutation($page: PageCreateInput!) { pageCreate(page: $page) { page { id } userErrors { field message } } }`, { page: input });
+    if (userErrors(d.pageCreate, COMPARE_PAGE.handle)) console.log(`  + /pages/${COMPARE_PAGE.handle}`);
+  }
+}
+
 async function importMenus() {
   console.log('\nMenus');
   for (const [handle, menu] of Object.entries(content.menus || {})) {
     const items = [];
+    if (handle === 'main-menu') {
+      const p = await gql(`query($q: String!) { pages(first: 1, query: $q) { nodes { id handle } } }`, { q: `handle:${COMPARE_PAGE.handle}` });
+      const id = p.pages.nodes.find((n) => n.handle === COMPARE_PAGE.handle)?.id;
+      if (id) items.push({ title: COMPARE_PAGE.title, type: 'PAGE', resourceId: id, items: [] });
+    }
     for (const link of menu.items) {
       const it = await menuItem(link);
       if (it) items.push(it);
@@ -258,7 +281,7 @@ async function importMenus() {
 }
 
 // --- run -------------------------------------------------------------------------
-const steps = { files: importFiles, products: importProducts, collections: importCollections, policies: importPolicies, menus: importMenus };
+const steps = { files: importFiles, products: importProducts, collections: importCollections, policies: importPolicies, 'compare-page': importComparePage, menus: importMenus };
 const only = process.argv[2];
 if (only && !steps[only]) fail(`Unknown step "${only}". Steps: ${Object.keys(steps).join(', ')}`);
 token = await getToken();
