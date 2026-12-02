@@ -53,7 +53,7 @@ for (const c of rawCollections) {
   collections.push({
     handle: c.handle,
     title: c.title,
-    description: c.body_html || '',
+    description: c.description || c.body_html || '', // collections.json calls the HTML "description"
     image: c.image?.src ? noQuery(c.image.src) : null,
     products: handles,
   });

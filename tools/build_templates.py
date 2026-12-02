@@ -319,10 +319,10 @@ save('sections/footer-group.json', footer_group)
 # ----------------------------------------------------------------------------- product page
 product = load('templates/product.json')
 main = product['sections']['main']
-main['settings'].update({'desktop_media_position': 'left', 'equal_columns': True, 'gap': 32})
+main['settings'].update({'desktop_media_position': 'left', 'equal_columns': False, 'gap': 32})
 gallery = main['blocks']['media-gallery']['settings']
 gallery.update({'media_presentation': 'carousel', 'slideshow_mobile_controls_style': 'thumbnails',
-                'thumbnail_position': 'bottom', 'aspect_ratio': '1', 'media_fit': 'cover', 'media_radius': 8,
+                'thumbnail_position': 'left', 'aspect_ratio': '1', 'media_fit': 'cover', 'media_radius': 8,
                 'constrain_to_viewport': False, 'zoom': True})
 details = main['blocks']['product-details']
 details['settings'].update({'gap': 16, 'padding-block-start': 16, 'padding-block-end': 24})
@@ -341,7 +341,7 @@ head['block_order'] = ['text_xrnftG', 'sale_badge_3AFF6R']
 
 db['divider_VJhene']['settings'].update({'thickness': 2, 'corner_radius': 'rounded', 'divider_color': BLACK, 'width_percent': 90})
 bb = db['buy_buttons_eYQEYi']
-bb['settings'].update({'stacking': False, 'show_pickup_availability': False})
+bb['settings'].update({'stacking': True, 'show_pickup_availability': False})  # Buy it now on its own row, as live
 bb['blocks']['add-to-cart']['settings'] = {'style_class': 'button-custom', 'custom_button_background': BLACK,
                                            'custom_button_text': '#ffffff', 'custom_button_border': BLACK}
 
@@ -422,12 +422,13 @@ save('templates/product.json', product)
 # ----------------------------------------------------------------------------- collection page
 collection = load('templates/collection.json')
 title_sec = collection['sections']['section']
-title_sec['settings'].update({'gap': 4, 'padding-block-start': 10, 'padding-block-end': 15})
+title_sec['settings'].update({'gap': 4, 'padding-block-start': 10, 'padding-block-end': 15, 'background_color': '#fff9ec'})  # cream, as live
 for b in title_sec['blocks'].values():
     if 'collection.title' in b['settings'].get('text', ''):
         b['settings'].update({'font': 'var(--font-heading--family)'})
 grid = collection['sections']['main']
 grid['blocks']['filters']['settings']['filter_style'] = 'horizontal'
+grid['settings']['background_color'] = '#fff9ec'
 card = grid['blocks']['product-card']
 card['blocks']['card-gallery']['settings'].update({'image_ratio': 'portrait', 'border_radius': 8})
 for b in card['blocks'].values():
@@ -436,3 +437,63 @@ for b in card['blocks'].values():
     if b['type'] == 'price':
         b['settings'].update({'type_preset': 'custom', 'font': 'var(--font-body--family)', 'font_size': '1rem'})
 save('templates/collection.json', collection)
+
+# ----------------------------------------------------------------------------- search, cart, footer details
+CREAM = '#fff9ec'
+
+
+def section_setting_ids(section_type):
+    t = (THEME / 'sections' / f'{section_type}.liquid').read_text()
+    return {x['id'] for x in json.loads(t[t.index('{% schema %}') + 12:t.index('{% endschema %}')]).get('settings', []) if 'id' in x}
+
+
+def cream(sec):
+    if 'background_color' in section_setting_ids(sec['type']):
+        sec['settings']['background_color'] = CREAM
+
+
+def style_cards(card):
+    """Product cards like the live collection grid: portrait, 8px corners, 1rem title/price."""
+    for b in card['blocks'].values():
+        if b['type'] == '_product-card-gallery':
+            b['settings'].update({'image_ratio': 'portrait', 'border_radius': 8})
+        elif b['type'] == 'product-title':
+            b['settings'].update({'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1rem', 'line_height': 'tight'})
+        elif b['type'] == 'price':
+            b['settings'].update({'type_preset': 'custom', 'font': 'var(--font-body--family)', 'font_size': '1rem'})
+
+
+search = load('templates/search.json')
+for sec in search['sections'].values():
+    cream(sec)
+search['sections']['search']['blocks']['heading']['settings'].update({
+    'text': 'Search results', 'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1.5rem',
+    'case': 'uppercase', 'alignment': 'center'})
+style_cards(search['sections']['main']['blocks']['product-card'])
+save('templates/search.json', search)
+
+cart = load('templates/cart.json')
+cream(cart['sections']['cart-section'])
+recs_cart = cart['sections']['product_list_NNFgcy']
+cream(recs_cart)
+hdr_c = recs_cart['blocks']['static-header']
+for b in hdr_c['blocks'].values():
+    if b['type'] == '_product-list-text':
+        b['settings'].update({'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1.5rem', 'line_height': 'tight'})
+    if b['type'] == '_product-list-button':
+        b['settings'].update({'style_class': 'button'})
+hdr_c['settings'].update({'horizontal_alignment': 'space-between', 'vertical_alignment': 'center'})
+style_cards(recs_cart['blocks']['static-product-card'])
+recs_cart['settings'].update({'layout_type': 'carousel', 'carousel_on_mobile': True, 'max_products': 8, 'columns': 4, 'mobile_card_size': '44cqw', 'columns_gap': 10})
+save('templates/cart.json', cart)
+
+# Footer headings as on the live site: big uppercase heading font, + icons.
+footer_group = json.loads((THEME / 'sections/footer-group.json').read_text().split('*/', 1)[1])
+fb = footer_group['sections']['footer']['blocks']
+for key in ('menu_categories', 'menu_information'):
+    fb[key]['settings'].update({'heading_preset': 'h2', 'accordion_icon': 'plus', 'accordion_dividers': True})
+heading_style = {'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1.5rem', 'case': 'uppercase', 'line_height': 'tight'}
+fb['about']['blocks']['contact_heading']['settings'].update({'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1.125rem', 'line_height': 'tight'})
+fb['about']['blocks']['contact_text']['settings']['text'] = fb['about']['blocks']['contact_text']['settings']['text'].replace('Phone:', '<strong>Phone:</strong>').replace('WhatsApp:', '<strong>WhatsApp:</strong>').replace('Email:', '<strong>Email:</strong>')
+fb['signup']['blocks']['signup_heading']['settings'].update(heading_style)
+save('sections/footer-group.json', footer_group)

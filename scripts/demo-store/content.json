@@ -1,6 +1,6 @@
 {
   "source": "https://beausial.com",
-  "scrapedAt": "2026-12-02T13:23:25.311Z",
+  "scrapedAt": "2026-12-02T14:22:07.063Z",
   "shop": {
     "name": "Beausial",
     "currency": "PKR",
@@ -6615,7 +6615,7 @@
     {
       "handle": "acne-breakouts",
       "title": "Acne & Breakouts",
-      "description": "",
+      "description": "<p>Shop original skincare products at Beausial for acne-prone skin, breakouts, clogged pores, oily skin, blemishes, and daily acne care routines.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Acne_Breakouts.webp",
       "products": [
         "cerave-acne-control-cleanser-237ml",
@@ -6633,7 +6633,7 @@
     {
       "handle": "anti-aging",
       "title": "Anti-Aging",
-      "description": "",
+      "description": "<p>Shop original anti-aging skincare at Beausial, including serums, creams, retinol, peptides, moisturizers, eye care, and SPF essentials for smoother, firmer-looking skin.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Anti-Aging.jpg",
       "products": [
         "retinol-shot-tightening-booster",
@@ -6654,14 +6654,14 @@
     {
       "handle": "anua",
       "title": "Anua",
-      "description": "",
+      "description": "<p>Shop original Anua Korean skincare at Beausial, including Heartleaf toner, serums, cleansers, moisturizers, and calming daily skincare essentials.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/anua_upto_45_off_collection_at_beausial.com.jpg",
       "products": []
     },
     {
       "handle": "axis-y",
       "title": "AXIS-Y",
-      "description": "",
+      "description": "<p>Shop original AXIS-Y Korean skincare products for acne-prone, oily, sensitive, and dull-looking skin. Explore serums, toners, cleansers, and daily skincare essentials at Beausial.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Axis-Y_upto_55_off_collection_at_beausial.com.jpg",
       "products": [
         "axis-y-artichoke-intensive-skin-barrier-ampoule-30ml",
@@ -6673,7 +6673,7 @@
     {
       "handle": "beauty-of-joseon",
       "title": "Beauty Of Joseon",
-      "description": "",
+      "description": "<p>Shop original Beauty Of Joseon Korean skincare at Beausial, including sunscreens, serums, cleansers, toners, and glow care essentials for daily skin routines.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/beauty_of_joseon_upto_50_off_collection_at_beausial.com..jpg",
       "products": [
         "beauty-of-joseon-relief-sun-aqua-fresh-spf50-pa-50ml",
@@ -6694,7 +6694,7 @@
     {
       "handle": "best-sellers",
       "title": "Best Sellers",
-      "description": "",
+      "description": "<p>Shop Beausial’s best-selling skincare, haircare, fragrances, and beauty essentials from trusted brands. Explore popular products loved for daily routines, glow care, hair care, and personal care.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/best_sellers_upto_60_off_collection_at_beausial.com..jpg",
       "products": [
         "minoxin-5-minoxidil-hair-regrowth-spray-60ml",
@@ -6733,7 +6733,7 @@
     {
       "handle": "brightening-tone-care",
       "title": "Brightening & Tone Care",
-      "description": "",
+      "description": "<p>Shop original brightening skincare at Beausial for dark spots, dullness, uneven-looking skin tone, pigmentation, acne marks, and healthy-looking glow.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Brightening_Tone_Care.webp",
       "products": [
         "the-ordinary-niacinamide-10-zinc-1-serum-30ml",
@@ -6759,7 +6759,7 @@
     {
       "handle": "cerave",
       "title": "CeraVe",
-      "description": "",
+      "description": "<p>Shop original CeraVe skincare products at Beausial, including cleansers, moisturizers, lotions, sunscreens, and acne care essentials for dry, oily, sensitive, and acne-prone skin.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/cerave_upto_60_off_collection_at_beausial.com.jpg",
       "products": [
         "cerave-acne-control-cleanser-237ml",
@@ -6779,7 +6779,7 @@
     {
       "handle": "cleansers",
       "title": "Cleansers",
-      "description": "",
+      "description": "<p>Shop original cleansers at Beausial, including gentle face cleansers, Korean cleansers, oil cleansers, gel cleansers, and daily skincare essentials for fresh, clean skin.</p>",
       "image": null,
       "products": [
         "cerave-hydrating-facial-cleanser-236ml",
@@ -6800,7 +6800,7 @@
     {
       "handle": "cosrx",
       "title": "COSRX",
-      "description": "",
+      "description": "<p>Shop original COSRX Korean skincare products for acne-prone, oily, sensitive, and dull-looking skin. Explore cleansers, toners, serums, essences, and moisturizers at Beausial.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Cosrx_upto_50_off_collection_at_beausial.com.jpg",
       "products": [
         "cosrx-low-ph-good-morning-gel-cleanser-150ml"
@@ -6809,7 +6809,7 @@
     {
       "handle": "dark-spots",
       "title": "Dark Spots",
-      "description": "",
+      "description": "<p>Shop original skincare products at Beausial for dark spots, acne marks, uneven skin tone, dullness, and bright-looking skin from trusted beauty and Korean skincare brands.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Dark_Spots.webp",
       "products": [
         "the-ordinary-niacinamide-10-zinc-1-serum-30ml",
@@ -6860,7 +6860,7 @@
     {
       "handle": "dry-skin",
       "title": "Dry Skin",
-      "description": "",
+      "description": "<p>Shop original skincare products at Beausial for dry skin, including hydrating cleansers, moisturizers, serums, creams, sunscreens, and barrier-supporting skincare essentials.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/imgi_426_Dry_Skin.jpg",
       "products": [
         "cerave-hydrating-facial-cleanser-236ml",
@@ -6887,7 +6887,7 @@
     {
       "handle": "face-wash",
       "title": "Face Wash",
-      "description": "",
+      "description": "<p>Shop original face wash products at Beausial for daily cleansing, oily skin, dry skin, acne-prone skin, sensitive skin, dullness, and fresh-looking skin.</p>",
       "image": null,
       "products": [
         "cerave-acne-control-cleanser-237ml",
@@ -6906,7 +6906,7 @@
     {
       "handle": "fragrances",
       "title": "Fragrances",
-      "description": "",
+      "description": "<p>Shop original fragrances at Beausial, including perfumes, body mists, fragrance lotions, and everyday scents for fresh, sweet, floral, fruity, and warm fragrance routines.</p>",
       "image": null,
       "products": [
         "victoria-s-secret-vanilla-lace-fragrance-mist-250ml",
@@ -6925,7 +6925,7 @@
     {
       "handle": "hair-fall-solution",
       "title": "Hair Fall Solution",
-      "description": "",
+      "description": "<p>Shop original hair fall care products at Beausial, including shampoos, sprays, serums, oils, and scalp care essentials for weak, thinning, and damaged-looking hair.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/hair_fall_solution_upto_50_off_collection_at_beausial.com..jpg",
       "products": [
         "minoxin-5-minoxidil-hair-regrowth-spray-60ml",
@@ -6940,7 +6940,7 @@
     {
       "handle": "haircare",
       "title": "Haircare",
-      "description": "",
+      "description": "<p>Explore original haircare products for healthy, stronger-looking hair. Shop shampoos, conditioners, hair oils, masks, serums, and hair fall solutions from trusted beauty brands with fast delivery across Pakistan.</p>",
       "image": null,
       "products": [
         "minoxin-5-minoxidil-hair-regrowth-spray-60ml",
@@ -6960,7 +6960,7 @@
     {
       "handle": "korean-beauty",
       "title": "Korean Beauty",
-      "description": "",
+      "description": "<p>Shop original Korean beauty products at Beausial, including K-beauty skincare, sunscreens, serums, toners, cleansers, moisturizers, and glow care essentials.</p>",
       "image": null,
       "products": [
         "retinol-shot-tightening-booster",
@@ -6982,7 +6982,7 @@
     {
       "handle": "makeup",
       "title": "Makeup",
-      "description": "",
+      "description": "<p>Shop original makeup products at Beausial, including primers, foundations, concealers, mascaras, lip products, blush, and everyday beauty essentials.</p>",
       "image": null,
       "products": [
         "laneige-lip-sleeping-mask-berry-3g",
@@ -6992,14 +6992,14 @@
     {
       "handle": "maui-moisture",
       "title": "Maui Moisture",
-      "description": "",
+      "description": "<p>Shop original Maui Moisture shampoos at Beausial for dry, frizzy, curly, damaged, and dull-looking hair with nourishing hydration-focused haircare.</p>",
       "image": null,
       "products": []
     },
     {
       "handle": "moisturizers",
       "title": "Moisturizers",
-      "description": "",
+      "description": "<p>Shop original moisturizers at Beausial for daily hydration, dry skin, oily skin, sensitive skin, acne-prone skin, and healthy-looking skin barrier support.</p>",
       "image": null,
       "products": [
         "cerave-hydrating-facial-cleanser-236ml",
@@ -7024,7 +7024,7 @@
     {
       "handle": "neutrogena",
       "title": "Neutrogena",
-      "description": "",
+      "description": "<p>Shop original Neutrogena skincare products at Beausial, including cleansers, moisturizers, sunscreens, face washes, and Hydro Boost essentials for daily skin care.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Neutrogena_upto_35_off_collection_at_beausial.com.jpg",
       "products": [
         "neutrogena-sheer-zinc-dry-touch-sunscreen-spf-50-88ml",
@@ -7035,7 +7035,7 @@
     {
       "handle": "sensitive-skin",
       "title": "Sensitive Skin",
-      "description": "",
+      "description": "<p>Shop original skincare products at Beausial for sensitive skin, including gentle cleansers, calming serums, moisturizers, sunscreens, and barrier-supporting skincare essentials.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/imgi_427_Sensative_Skin_7a74df6c-f77d-4e56-8122-81b1b59564ff.jpg",
       "products": [
         "the-ordinary-alpha-arbutin-2-ha-serum-30ml",
@@ -7059,7 +7059,7 @@
     {
       "handle": "serums",
       "title": "Serums",
-      "description": "",
+      "description": "<p>Shop original face serums at Beausial for hydration, glow, dark spots, acne marks, uneven tone, and daily skincare routines from trusted beauty brands.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/serumS.jpg",
       "products": [
         "the-ordinary-niacinamide-10-zinc-1-serum-30ml",
@@ -7099,7 +7099,7 @@
     {
       "handle": "shampoos",
       "title": "Shampoos",
-      "description": "",
+      "description": "<p>Shop original shampoos at Beausial for daily hair care, hair fall, dandruff, dry hair, damaged hair, oily scalp, and smooth, healthy-looking hair.</p>",
       "image": null,
       "products": [
         "mielle-rosemary-mint-strengthening-shampoo",
@@ -7110,7 +7110,7 @@
     {
       "handle": "all-products",
       "title": "Shop All",
-      "description": "",
+      "description": "<p>Shop all original beauty products at Beausial, including skincare, haircare, Korean beauty, fragrances, body care, sunscreens, serums, cleansers, and daily self-care essentials.</p>",
       "image": null,
       "products": [
         "cerave-acne-control-cleanser-237ml",
@@ -7218,7 +7218,7 @@
     {
       "handle": "shop-by-brands",
       "title": "Shop By Brands",
-      "description": "",
+      "description": "<p>Explore trusted skincare, haircare, Korean beauty, fragrance, and body care brands at Beausial. Shop original beauty products from popular global brands in one place.</p>",
       "image": null,
       "products": [
         "cerave-acne-control-cleanser-237ml",
@@ -7326,7 +7326,7 @@
     {
       "handle": "skincare",
       "title": "Skincare",
-      "description": "",
+      "description": "<p>Shop original skincare products for clear, healthy, and glowing-looking skin. Explore cleansers, serums, moisturizers, sunscreens, toners, and acne care essentials from trusted beauty brands with fast delivery across Pakistan.</p>",
       "image": null,
       "products": [
         "cerave-hydrating-facial-cleanser-236ml",
@@ -7412,7 +7412,7 @@
     {
       "handle": "sun-protection",
       "title": "Sun Protection",
-      "description": "",
+      "description": "<p>Shop original sun protection products at Beausial, including sunscreens, sunblocks, SPF creams, sun sticks, and lightweight daily SPF for face and body care.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Sun_Protection_e84b7b45-6805-4486-826d-f3c7d6e01a1c.jpg",
       "products": [
         "the-ordinary-alpha-arbutin-2-ha-serum-30ml",
@@ -7432,7 +7432,7 @@
     {
       "handle": "sunscreen",
       "title": "Sunscreen",
-      "description": "",
+      "description": "<p>Shop original sunscreens at Beausial, including SPF50, sunblock, Korean sunscreen, sun sticks, and lightweight daily SPF for face and body protection.</p>",
       "image": null,
       "products": [
         "beauty-of-joseon-relief-sun-aqua-fresh-spf50-pa-50ml",
@@ -7447,7 +7447,7 @@
     {
       "handle": "the-ordinary",
       "title": "The Ordinary",
-      "description": "",
+      "description": "<p>Shop original The Ordinary skincare at Beausial, including serums, toners, acids, moisturizers, and targeted formulas for acne marks, dark spots, hydration, glow, and daily skin care.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/the_ordinary_upto_50_off_collection_at_beausial.com.jpg",
       "products": [
         "the-ordinary-niacinamide-10-zinc-1-serum-30ml",
@@ -7479,14 +7479,14 @@
     {
       "handle": "tocobo",
       "title": "TOCOBO",
-      "description": "",
+      "description": "<p>Shop original TOCOBO Korean skincare products for daily hydration, sun protection, smooth lips, and healthy-looking skin. Explore lightweight sunscreens, lip care, and skincare essentials at Beausial.</p>",
       "image": null,
       "products": []
     },
     {
       "handle": "toners",
       "title": "Toners",
-      "description": "",
+      "description": "<p>Shop original face toners at Beausial for hydration, oily skin, acne-prone skin, dullness, uneven tone, sensitive skin, and daily skincare routines.</p>",
       "image": null,
       "products": [
         "beauty-of-joseon-ginseng-essence-water-150ml",
@@ -7497,7 +7497,7 @@
     {
       "handle": "victoria-s-secret",
       "title": "Victoria’s Secret",
-      "description": "",
+      "description": "<p>Shop original Victoria’s Secret body mists, perfumes, lotions, and body care essentials at Beausial. Find fresh, sweet, floral, and everyday fragrances with fast delivery across Pakistan.</p>",
       "image": "https://cdn.shopify.com/s/files/1/0842/2834/1988/collections/Victoria_s_Secret_upto_45_off_collection_at_beausial.com.jpg",
       "products": [
         "victoria-s-secret-vanilla-lace-fragrance-mist-250ml",

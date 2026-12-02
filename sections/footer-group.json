@@ -45,17 +45,19 @@
               "type": "text",
               "settings": {
                 "text": "<h3>Contact Us</h3>",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
                 "width": "100%",
-                "alignment": "left"
+                "alignment": "left",
+                "font_size": "1.125rem",
+                "line_height": "tight"
               },
               "blocks": {}
             },
             "contact_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Phone: <a href=\"tel:+923438153682\">03438153682</a><br>WhatsApp: <a href=\"https://wa.me/923438153682\">+923438153682</a><br>Email: <a href=\"mailto:contact.beausial@gmail.com\">contact.beausial@gmail.com</a></p>",
+                "text": "<p><strong>Phone:</strong> <a href=\"tel:+923438153682\">03438153682</a><br><strong>WhatsApp:</strong> <a href=\"https://wa.me/923438153682\">+923438153682</a><br><strong>Email:</strong> <a href=\"mailto:contact.beausial@gmail.com\">contact.beausial@gmail.com</a></p>",
                 "type_preset": "rte",
                 "font": "var(--font-body--family)",
                 "width": "100%",
@@ -76,8 +78,10 @@
           "settings": {
             "menu": "footer",
             "heading": "CATEGORIES",
-            "heading_preset": "h4",
-            "show_as_accordion": true
+            "heading_preset": "h2",
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true
           },
           "blocks": {}
         },
@@ -86,8 +90,10 @@
           "settings": {
             "menu": "footer-information",
             "heading": "INFORMATION",
-            "heading_preset": "h4",
-            "show_as_accordion": true
+            "heading_preset": "h2",
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true
           },
           "blocks": {}
         },
@@ -103,10 +109,13 @@
               "type": "text",
               "settings": {
                 "text": "<h3>Hey Beautiful, Stay Connected</h3>",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
                 "width": "100%",
-                "alignment": "left"
+                "alignment": "left",
+                "font_size": "1.5rem",
+                "case": "uppercase",
+                "line_height": "tight"
               },
               "blocks": {}
             },
