@@ -137,6 +137,7 @@
           "settings": {
             "image": "shopify://shop_images/BEAUSIAL_12.12_Mega_Sale_1.jpg",
             "link": "/collections/all-products",
+            "load_first": true,
             "image_ratio": "adapt",
             "width": "fill",
             "width_mobile": "fill",
@@ -166,6 +167,7 @@
           "settings": {
             "image": "shopify://shop_images/Korean_Beauty_Flat_30_Off.jpg",
             "link": "/collections/korean-beauty",
+            "load_first": true,
             "image_ratio": "adapt",
             "width": "fill",
             "width_mobile": "fill",

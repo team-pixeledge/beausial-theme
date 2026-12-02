@@ -142,7 +142,7 @@ def banner(sid, filename, link, alt_note):
                 'type': 'image',
                 'name': alt_note,
                 'settings': {
-                    'image': img(filename), 'link': link, 'image_ratio': 'adapt', 'width': 'fill',
+                    'image': img(filename), 'link': link, 'load_first': True, 'image_ratio': 'adapt', 'width': 'fill',
                     'width_mobile': 'fill', 'height': 'fit', 'border': 'none', 'border_radius': 10,
                 },
                 'blocks': {},

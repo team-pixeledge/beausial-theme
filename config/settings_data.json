@@ -102,7 +102,9 @@
     "quick_add": true,
     "mobile_quick_add": true,
     "logo": "shopify://shop_images/web_logo_white.png",
-    "favicon": "shopify://shop_images/favicon-96x96.png"
+    "favicon": "shopify://shop_images/favicon-96x96.png",
+    "product_card_carousel": false,
+    "show_second_image_on_hover": true
   },
   "presets": {
     "Default": {
