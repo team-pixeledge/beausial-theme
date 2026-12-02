@@ -1,6 +1,23 @@
 {{ 'overflow-list.css' | asset_url | preload_tag: as: 'style' }}
 {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
 {%- comment -%}
+  Beausial: on phones the first product photo is the largest element (LCP), but the browser
+  only meets its <img> halfway through the HTML. Preload it from <head>. Phones only: there
+  the gallery uses sizes="100vw" and the same widths (snippets/product-media.liquid), so this
+  is the exact file the gallery then uses — no double download.
+{%- endcomment -%}
+{%- if template.name == 'product' and product.featured_media -%}
+  {%- assign lcp_image = product.featured_media.preview_image -%}
+  {%- assign lcp_widths = '240,352,640,832,1200,1600,1920,2560,3840' | split: ',' -%}
+  {%- capture lcp_srcset -%}
+    {%- for w in lcp_widths -%}
+      {%- assign wn = w | plus: 0 -%}
+      {%- if wn <= lcp_image.width -%}{{ lcp_image | image_url: width: wn }} {{ wn }}w{% unless forloop.last %}, {% endunless %}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <link rel="preload" as="image" fetchpriority="high" media="(max-width: 749px)" imagesrcset="{{ lcp_srcset | strip }}" imagesizes="100vw">
+{%- endif -%}
+{%- comment -%}
   Beausial: highlight the theme-comparison page wherever it appears in a menu
   (header, mobile row, drawer) as a red pill. Inline, so no extra request.
 {%- endcomment -%}
