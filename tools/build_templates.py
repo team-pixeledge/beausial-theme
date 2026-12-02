@@ -185,7 +185,7 @@ def product_list(sid, collection, title, subtitle):
 
     s['settings'].update({
         'collection': collection, 'layout_type': 'carousel', 'carousel_on_mobile': True,
-        'max_products': 8, 'columns': 4, 'mobile_card_size': '44cqw', 'columns_gap': 10, 'gap': 20,
+        'max_products': 6, 'columns': 4, 'mobile_card_size': '44cqw', 'columns_gap': 10, 'gap': 20,
         'padding-block-start': 50, 'padding-block-end': 50,
     })
     add(sid, s)
