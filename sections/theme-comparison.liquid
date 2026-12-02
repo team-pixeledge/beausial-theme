@@ -206,8 +206,11 @@
   .tc__lead { margin: 0 0 18px; max-width: 48rem; line-height: 1.5; }
   .tc__lead p { margin: 0; }
 
-  .tc__gauges { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; box-sizing: border-box; width: 100%; margin: 8px 0; padding: 20px 16px; border: 1px solid #e6e6e6; border-radius: 16px; background: #fff; }
-  @media (min-width: 900px) { .tc__gauges { width: calc(50% - 8px); } .tc__gauges + .tc__gauges { margin-left: 12px; } }
+  /* every block takes a full row, except score circles: two per row from 900px */
+  .tc { display: flex; flex-wrap: wrap; column-gap: 16px; }
+  .tc > * { flex: 1 1 100%; min-width: 0; box-sizing: border-box; }
+  .tc__gauges { display: flex; flex-direction: column; align-items: center; margin: 8px 0; padding: 20px 16px; border: 1px solid #e6e6e6; border-radius: 16px; background: #fff; }
+  @media (min-width: 900px) { .tc > .tc__gauges { flex: 1 1 calc(50% - 8px); max-width: calc(50% - 8px); } }
   .tc__gauge-title { margin: 0 0 12px; font-weight: 700; text-align: center; }
   .tc__gauge-row { display: flex; gap: 28px; justify-content: center; }
   .tc__gauge { margin: 0; text-align: center; width: 128px; }
@@ -254,7 +257,7 @@
   .tc__tl-k--wait { background: repeating-linear-gradient(45deg, #ddd 0 4px, #eee 4px 8px); }
   .tc__tl-k--load { background: #c9c9c9; } .tc__tl-k--done { background: var(--tc-new); width: 4px; }
   @media (max-width: 600px) { .tc__tl-row { grid-template-columns: 1fr; gap: 4px; } .tc__tl-axis { margin-left: 0; } }
-  .tc__slider { margin: 16px auto; max-width: 600px; }
+  .tc > .tc__slider { margin: 16px auto; max-width: 600px; }
   .tc__slider-frame { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid #e6e6e6; }
   .tc__slider-img { display: block; width: 100%; height: auto; }
   .tc__slider-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
