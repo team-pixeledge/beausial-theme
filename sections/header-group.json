@@ -11,35 +11,45 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
-    "header_announcements_9jGBFp": {
-      "type": "header-announcements",
+    "marquee_announcement_bar_Uf6b8Y": {
+      "type": "marquee-announcement-bar",
       "blocks": {
-        "announcement_BxgCk9": {
-          "type": "_announcement",
+        "item_0": {
+          "type": "item",
           "settings": {
-            "text": "Welcome to our store",
-            "link": "",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none"
-          },
-          "blocks": {}
+            "text": "<p>\ud83d\udd25 12.12. MEGA SALE</p>",
+            "link": ""
+          }
+        },
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "<p>\ud83c\udf81 FREE WINTER GIFT</p>",
+            "link": ""
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "<p>\ud83c\udff7\ufe0f UPTO 40% OFF</p>",
+            "link": ""
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "<p>\ud83d\ude9a FREE DELIVERY OVER Rs.2999+</p>",
+            "link": ""
+          }
         }
       },
       "block_order": [
-        "announcement_BxgCk9"
+        "item_0",
+        "item_1",
+        "item_2",
+        "item_3"
       ],
-      "name": "t:names.announcement_bar",
-      "settings": {
-        "speed": 5,
-        "section_width": "page-width",
-        "divider_width": 1,
-        "padding-block-start": 15,
-        "padding-block-end": 15,
-        "divider_color": "{{ settings.color_palette.color3 }}"
-      }
+      "settings": {}
     },
     "header_section": {
       "type": "header",
@@ -60,36 +70,38 @@
           "settings": {
             "menu": "main-menu",
             "type_font_primary_size": "0.875rem",
-            "menu_font_style": "inverse",
+            "menu_font_style": "regular",
             "type_font_primary_link": "body",
             "type_case_primary_link": "none",
-            "menu_style": "featured_products",
+            "menu_style": "text",
             "featured_products_aspect_ratio": "4 / 5",
             "featured_collections_aspect_ratio": "16 / 9",
             "image_border_radius": 0,
             "navigation_bar": false,
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
-            "drawer_dividers": false
+            "drawer_dividers": false,
+            "background_color": "#ffffff",
+            "text_color": "#000000"
           },
           "blocks": {}
         }
       },
       "settings": {
         "logo_position": "left",
-        "menu_position": "left",
+        "menu_position": "center",
         "menu_row": "top",
         "show_search": true,
         "search_position": "right",
         "search_row": "top",
-        "show_country": true,
+        "show_country": false,
         "country_selector_style": false,
-        "show_language": true,
+        "show_language": false,
         "localization_font": "heading",
         "localization_font_size": "0.875rem",
         "localization_position": "right",
         "localization_row": "top",
-        "section_width": "page-width",
+        "section_width": "full-width",
         "section_height": "standard",
         "enable_sticky_header": "always",
         "divider_width": 0,
@@ -97,12 +109,19 @@
         "border_width": 0,
         "enable_transparent_header_home": false,
         "enable_transparent_header_product": false,
-        "enable_transparent_header_collection": false
+        "enable_transparent_header_collection": false,
+        "background_color_top": "#111111",
+        "text_color_top": "#ffffff",
+        "background_color_bottom": "#ffffff",
+        "text_color_bottom": "#000000",
+        "bubble_style": "custom",
+        "bubble_background_color": "#e91b0b",
+        "bubble_text_color": "#ffffff"
       }
     }
   },
   "order": [
-    "header_announcements_9jGBFp",
+    "marquee_announcement_bar_Uf6b8Y",
     "header_section"
   ]
 }

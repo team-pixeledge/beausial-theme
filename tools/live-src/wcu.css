@@ -1,0 +1,36 @@
+.wcu-template--28746912432356__why_choose_us_gxJeGU{background:#ffffff;padding:20px 6px 30px 6px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__grid{max-width:1800px;margin:0 auto;display:grid;grid-template-columns:repeat(1,1fr);gap:12px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__full{grid-column:1/-1;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__heading{margin:0 0 6px;font-size:var(--hs-m);line-height:var(--hlh);letter-spacing:var(--hls);text-align:var(--ha);font-family:var(--hf);font-weight:var(--hw);}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__heading.is-upper{text-transform:uppercase;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__card{display:flex;flex-direction:row;align-items:center;gap:16px;background:var(--cbg,#f9f7f5);border-radius:12px;padding:16px 16px 16px 16px;transition:transform .25s ease;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__card:hover{transform:translateY(-4px);}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__icon{flex:0 0 auto;width:var(--is);height:var(--is);border-radius:50%;background:var(--ibg);color:var(--ic);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__icon img{width:60%;height:60%;object-fit:contain;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__icon svg{width:55%;height:55%;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__body{text-align:left;min-width:0;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__title{margin:0 0 2px;color:#000000;font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;letter-spacing:-0.5px;text-transform:uppercase;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__text{color:#333333;font-family:inherit;font-weight:400;font-size:14px;line-height:1.2;letter-spacing:0px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__text p{margin:0;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#e91b0b;text-decoration:none;margin-top:4px;font-family:inherit;font-weight:400;font-size:12px;line-height:0.8;letter-spacing:0px;text-transform:uppercase;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__link:hover{opacity:.75;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__link:focus-visible,.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__btn:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__link svg{width:22px;height:12px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__btnwrap{text-align:var(--ba);}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--bpt) var(--bpr) var(--bpb) var(--bpl);background:var(--bb);color:var(--bt);border:2px solid var(--bb);border-radius:12px;text-decoration:none;font-family:var(--bf);font-weight:var(--bw);font-size:var(--bs);line-height:var(--blh);letter-spacing:var(--bls);}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__btn.is-upper{text-transform:uppercase;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__btn.is-outline{background:transparent;color:var(--bb);}
+@media (min-width:750px){
+.wcu-template--28746912432356__why_choose_us_gxJeGU{padding:20px 16px 32px 16px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__grid{grid-template-columns:repeat(2,1fr);}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__heading{font-size:var(--hs-d);}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__card{padding:24px 24px 24px 24px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__title{font-size:20px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__text{font-size:16px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__link{font-size:14px;}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__btn{font-size:var(--bs-d);}
+}
+@media (min-width:990px){
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__grid{grid-template-columns:repeat(5,1fr);}
+.wcu-template--28746912432356__why_choose_us_gxJeGU .wcu__card{flex-direction:column;align-items:flex-start;gap:20px;}
+}

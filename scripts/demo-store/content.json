@@ -1,6 +1,6 @@
 {
   "source": "https://beausial.com",
-  "scrapedAt": "2026-12-02T13:05:25.068Z",
+  "scrapedAt": "2026-12-02T13:23:25.311Z",
   "shop": {
     "name": "Beausial",
     "currency": "PKR",
@@ -7565,7 +7565,7 @@
       ]
     },
     "footer": {
-      "title": "Footer menu",
+      "title": "Categories",
       "items": [
         {
           "title": "12.12 SALE",
@@ -7602,7 +7602,12 @@
         {
           "title": "Fragrances",
           "url": "/collections/fragrances"
-        },
+        }
+      ]
+    },
+    "footer-information": {
+      "title": "Information",
+      "items": [
         {
           "title": "Contact Information",
           "url": "/policies/contact-information"
@@ -7627,6 +7632,14 @@
     }
   },
   "files": [
+    {
+      "filename": "favicon-96x96.png",
+      "src": "https://beausial.com/cdn/shop/files/favicon-96x96.png"
+    },
+    {
+      "filename": "beausial.com_Social_sharing_image.webp",
+      "src": "https://beausial.com/cdn/shop/files/beausial.com_Social_sharing_image.webp"
+    },
     {
       "filename": "CeraVe_Acne_Control_Cleanser_237ml_8.webp",
       "src": "https://beausial.com/cdn/shop/files/CeraVe_Acne_Control_Cleanser_237ml_8.webp"
@@ -7810,6 +7823,15 @@
     {
       "filename": "TheOrdinaryAlphaArbutin2_HASerum30ml_5.webp",
       "src": "https://beausial.com/cdn/shop/files/TheOrdinaryAlphaArbutin2_HASerum30ml_5.webp"
+    },
+    {
+      "filename": "Get_5_OFF_c370a82a-d4e0-4b02-87c8-9c3f219f8cc2.jpg",
+      "src": "https://beausial.com/cdn/shop/files/Get_5_OFF_c370a82a-d4e0-4b02-87c8-9c3f219f8cc2.jpg"
     }
-  ]
+  ],
+  "theme": {
+    "logo": "web_logo_white.png",
+    "favicon": "favicon-96x96.png",
+    "social_image": "beausial.com_Social_sharing_image.webp"
+  }
 }

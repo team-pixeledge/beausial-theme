@@ -1,0 +1,291 @@
+"""Writes the demo theme's header group, footer group and home page (index.json)
+to match beausial.com's live layout, using stock Horizon section/block structures
+plus the five ported custom sections. Run from the repo root:
+    python3 tools/build_templates.py
+"""
+import copy, json, pathlib
+
+THEME = pathlib.Path(__file__).resolve().parent.parent
+HEADER_NOTE = '''/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+'''
+RED, INK, BLACK = '#e91b0b', '#111111', '#000000'
+
+
+def load(rel):
+    t = (THEME / rel).read_text()
+    return json.loads(t[t.index('{'):])
+
+
+def save(rel, data):
+    (THEME / rel).write_text(HEADER_NOTE + json.dumps(data, indent=2) + '\n')
+    print('wrote', rel)
+
+
+def img(filename):
+    return f'shopify://shop_images/{filename}'
+
+
+# ----------------------------------------------------------------------------- header
+header_group = load('sections/header-group.json')
+hdr = header_group['sections']['header_section']
+hdr['settings'].update({
+    'logo_position': 'left',
+    'menu_position': 'center',
+    'menu_row': 'top',
+    'show_search': True,
+    'search_position': 'right',
+    'search_row': 'top',
+    'show_country': False,
+    'show_language': False,
+    'section_width': 'full-width',
+    'enable_sticky_header': 'always',
+    'background_color_top': INK,
+    'text_color_top': '#ffffff',
+    'background_color_bottom': '#ffffff',
+    'text_color_bottom': BLACK,
+    'bubble_style': 'custom',
+    'bubble_background_color': RED,
+    'bubble_text_color': '#ffffff',
+})
+hdr['blocks']['header-menu']['settings'].update({
+    'menu': 'main-menu',
+    'type_font_primary_size': '0.875rem',
+    'menu_font_style': 'regular',
+    'type_font_primary_link': 'body',
+    'type_case_primary_link': 'none',
+    'menu_style': 'text',
+    'background_color': '#ffffff',
+    'text_color': BLACK,
+})
+header_group['sections'] = {
+    'marquee_announcement_bar_Uf6b8Y': {
+        'type': 'marquee-announcement-bar',
+        'blocks': {
+            f'item_{i}': {'type': 'item', 'settings': {'text': f'<p>{t}</p>', 'link': ''}}
+            for i, t in enumerate(['🔥 12.12. MEGA SALE', '🎁 FREE WINTER GIFT', '🏷️ UPTO 40% OFF', '🚚 FREE DELIVERY OVER Rs.2999+'])
+        },
+        'block_order': [f'item_{i}' for i in range(4)],
+        'settings': {},
+    },
+    'header_section': hdr,
+}
+header_group['order'] = ['marquee_announcement_bar_Uf6b8Y', 'header_section']
+save('sections/header-group.json', header_group)
+
+# ----------------------------------------------------------------------------- home page
+index = load('templates/index.json')
+plist_base = next(s for s in index['sections'].values() if s['type'] == 'product-list')
+sections, order = {}, []
+
+
+def add(sid, sec):
+    sections[sid] = sec
+    order.append(sid)
+
+
+add('shop_by_category_YFYqKj', {
+    'type': 'shop-by-category',
+    'blocks': {
+        f'cat_{h}': {'type': 'category', 'settings': {'collection': h, 'image': img(f), 'title': t}}
+        for h, f, t in [
+            ('serums', 'Serum.png', 'Serums'), ('face-wash', 'Face_Wash.png', 'Face Wash'),
+            ('cleansers', 'Cleansers.png', 'Cleansers'), ('sunscreen', 'Sunscreen.png', 'Sunscreen'),
+            ('moisturizers', 'Moisturizers.png', 'Moisturizers'), ('korean-beauty', 'Korean_Beauty.png', 'Korean Beauty'),
+            ('best-sellers', 'Best_Sellers.png', 'Best Sellers'),
+            ('dermatologist-recommended', 'Dermatologist_Recommended.png', 'Dermatologist Recommended'),
+        ]
+    },
+    'block_order': [f'cat_{h}' for h in ['serums', 'face-wash', 'cleansers', 'sunscreen', 'moisturizers', 'korean-beauty', 'best-sellers', 'dermatologist-recommended']],
+    'settings': {},
+})
+
+slides = [
+    ('Free_Lip_Balm_Gift_Promotional_Banner.webp', 'Free lip balm gift with your order', '/collections/all-products'),
+    ('Skincare_banner_5cd996c9-e948-4e85-b5bf-9333bbd05493.webp', 'Skincare sale', '/collections/skincare'),
+    ('Haircare_Banner.webp', 'Haircare sale', '/collections/haircare'),
+]
+add('slideshow_carousel_G7FaPK', {
+    'type': 'slideshow-carousel',
+    'blocks': {f'slide_{i}': {'type': 'slide', 'settings': {'image': img(f), 'alt': a, 'link': l}} for i, (f, a, l) in enumerate(slides)},
+    'block_order': [f'slide_{i}' for i in range(len(slides))],
+    'settings': {'label': 'Offers', 'autoplay': True, 'delay': 3},
+})
+
+
+def banner(sid, filename, link, alt_note):
+    # Horizon "section" with one image block, like the live "blocks_*" banners.
+    add(sid, {
+        'type': 'section',
+        'blocks': {
+            'image': {
+                'type': 'image',
+                'name': alt_note,
+                'settings': {
+                    'image': img(filename), 'link': link, 'image_ratio': 'adapt', 'width': 'fill',
+                    'width_mobile': 'fill', 'height': 'fit', 'border': 'none', 'border_radius': 10,
+                },
+                'blocks': {},
+            }
+        },
+        'block_order': ['image'],
+        'settings': {'section_width': 'page-width', 'gap': 0, 'padding-block-start': 8, 'padding-block-end': 8},
+    })
+
+
+banner('blocks_CpgdA6', 'BEAUSIAL_12.12_Mega_Sale_1.webp', '/collections/all-products', '12.12 Mega Sale')
+banner('blocks_e4Qzei', 'Korean_Beauty_Flat_30_Off.webp', '/collections/korean-beauty', 'Korean Beauty flat 30% off')
+
+
+def product_list(sid, collection, title, subtitle):
+    s = copy.deepcopy(plist_base)
+    hdr_blocks = s['blocks']['static-header']
+    hdr_blocks['settings'].update({'horizontal_alignment': 'space-between', 'vertical_alignment': 'center'})
+    title_id, button_id = hdr_blocks['block_order']
+    hdr_blocks['blocks'][title_id]['settings'].update({
+        'text': f'<h3><strong>{title}</strong></h3>', 'type_preset': 'custom' if False else 'h4',
+        'font': 'var(--font-heading--family)', 'font_size': '1.5rem', 'case': 'uppercase', 'wrap': 'balance',
+        'line_height': 'tight',
+    })
+    hdr_blocks['blocks']['product_description'] = {
+        'type': '_product-list-text',
+        'settings': {'text': f'<p>{subtitle}</p>', 'type_preset': 'paragraph', 'font': 'var(--font-body--family)',
+                     'font_size': '0.875rem', 'case': 'none', 'wrap': 'pretty', 'line_height': 'tight'},
+        'blocks': {},
+    }
+    hdr_blocks['blocks'][button_id]['settings'].update({'label': 'View all', 'style_class': 'button'})
+    hdr_blocks['block_order'] = [title_id, 'product_description', button_id]
+
+    card = s['blocks']['static-product-card']
+    card['settings']['product_card_gap'] = 5
+    gallery_id, title_block, price_id = card['block_order']
+    card['blocks'][gallery_id]['settings'].update({'image_ratio': 'portrait', 'border_radius': 8})
+    card['blocks'][title_block]['settings'].update({'font': 'var(--font-heading--family)', 'font_size': '1rem'})
+    card['blocks'][price_id]['settings'].update({'font': 'var(--font-body--family)', 'font_size': '1rem'})
+
+    s['settings'].update({
+        'collection': collection, 'layout_type': 'carousel', 'carousel_on_mobile': True,
+        'max_products': 8, 'columns': 4, 'mobile_card_size': '44cqw', 'columns_gap': 10, 'gap': 20,
+        'padding-block-start': 50, 'padding-block-end': 50,
+    })
+    add(sid, s)
+
+
+product_list('product_list_fa6P9H', 'best-sellers', 'Best Sellers', 'Most-loved picks of the week')
+
+trending = [
+    ('cerave_upto_60_off_collection_at_beausial.com.jpg', 'CeraVe up to 60% off', '/collections/cerave'),
+    ('the_ordinary_upto_50_off_collection_at_beausial.com.jpg', 'The Ordinary up to 50% off', '/collections/the-ordinary'),
+    ('beauty_of_joseon_upto_50_off_collection_at_beausial.com..jpg', 'Beauty of Joseon up to 50% off', '/collections/beauty-of-joseon'),
+    ('Neutrogena_upto_35_off_collection_at_beausial.com.jpg', 'Neutrogena up to 35% off', '/collections/neutrogena'),
+    ('Axis-Y_upto_55_off_collection_at_beausial.com.jpg', 'Axis-Y up to 55% off', '/collections/axis-y'),
+]
+add('trending_showcase_Eg6RCb', {
+    'type': 'trending-showcase',
+    'blocks': {f'card_{i}': {'type': 'card', 'settings': {'image': img(f), 'alt': a, 'link': l}} for i, (f, a, l) in enumerate(trending)},
+    'block_order': [f'card_{i}' for i in range(len(trending))],
+    'settings': {'script': 'Trending', 'title': 'IN THE BEAUSIAL', 'display_font': 'anton_n4'},
+})
+
+product_list('product_list_8X4rky', 'cerave', 'CeraVe', 'Hot Picks of the Week')
+product_list('product_list_8kqHpy', 'the-ordinary', 'The Ordinary', 'Your skincare essentials, now half the price.')
+
+# Shop By Concern: Horizon collection list, carousel, centred uppercase heading.
+add('collection_list_W7XHmC', {
+    'type': 'collection-list',
+    'blocks': {
+        'heading': {
+            'type': 'text',
+            'settings': {'text': '<p>Shop By Concern</p>', 'type_preset': 'custom', 'font': 'var(--font-heading--family)',
+                         'font_size': '1.5rem', 'case': 'uppercase', 'line_height': 'tight', 'letter_spacing': 'tight',
+                         'wrap': 'balance', 'width': 'fit-content', 'alignment': 'center'},
+            'blocks': {},
+        },
+    },
+    'block_order': ['heading'],
+    'settings': {
+        'collection_list': ['dry-skin', 'brightening-tone-care', 'dark-spots', 'sensitive-skin', 'acne-breakouts', 'anti-aging', 'sun-protection'],
+        'layout_type': 'carousel', 'carousel_on_mobile': True, 'columns': 5, 'mobile_card_size': '44cqw',
+        'columns_gap': 10, 'max_collections': 7, 'gap': 12, 'padding-block-start': 20, 'padding-block-end': 50,
+    },
+})
+
+product_list('product_list_TpGhYR', 'skincare', 'Skincare', 'Glow Essentials for Every Skin.')
+
+add('marquee_RFHz7m', {
+    'type': 'marquee',
+    'blocks': {'text': {'type': 'text', 'settings': {
+        'text': '<p>🔥 12.12. MEGA SALE | 🎁 FREE WINTER GIFT | 🏷️ UPTO 40% OFF | 🚚 FREE DELIVERY OVER Rs.2999+</p>',
+        'type_preset': 'custom', 'font': 'var(--font-accent--family)', 'font_size': '1rem', 'case': 'uppercase',
+        'wrap': 'nowrap', 'width': 'fit-content'}}},
+    'block_order': ['text'],
+    'settings': {'background_color': RED, 'padding-block-start': 10, 'padding-block-end': 10, 'gap_between_elements': 20},
+})
+
+product_list('product_list_7DNyKw', 'haircare', 'Haircare', 'Best Haircare essentials.')
+
+reasons = [
+    ('heart', 'CUSTOMER FIRST', 'Making every shopping experience easy, convenient and enjoyable.'),
+    ('shield', '100% GENUINE', 'Shop confidently with authentic beauty products you can trust.'),
+    ('truck', 'FREE DELIVERY', 'Enjoy free delivery on orders above Rs. 2,999.'),
+    ('gift', 'A FREE GIFT', 'Get a special free gift on orders above Rs. 2,000.'),
+    ('star', '2,000+ HAPPY CUSTOMERS', 'Join 2,000+ happy customers who trust BEAUSIAL.'),
+]
+add('why_choose_us_gxJeGU', {
+    'type': 'why-choose-us',
+    'blocks': {f'reason_{i}': {'type': 'reason', 'settings': {'icon': ic, 'title': t, 'text': f'<p>{x}</p>'}} for i, (ic, t, x) in enumerate(reasons)},
+    'block_order': [f'reason_{i}' for i in range(len(reasons))],
+    'settings': {'heading': 'WHY BEAUSIAL'},
+})
+
+index['sections'] = sections
+index['order'] = order
+save('templates/index.json', index)
+
+# ----------------------------------------------------------------------------- footer
+footer_group = load('sections/footer-group.json')
+text = lambda html, **kw: {'type': 'text', 'settings': {'text': html, 'type_preset': 'rte', 'font': 'var(--font-body--family)', 'width': '100%', 'alignment': 'left', **kw}, 'blocks': {}}
+footer_group['sections']['footer'] = {
+    'type': 'footer',
+    'blocks': {
+        'about': {
+            'type': 'group',
+            'settings': {'content_direction': 'column', 'gap': 12, 'width': 'fill'},
+            'blocks': {
+                'logo': {'type': 'logo', 'settings': {'unit': 'pixel', 'pixel_height': 35}, 'blocks': {}},
+                'about_text': text("<p><strong>Beausial</strong> is Pakistan's online store for skincare and haircare. Order easily, pay on delivery.</p>"),
+                'contact_heading': text('<h3>Contact Us</h3>', type_preset='h4'),
+                'contact_text': text('<p>Phone: <a href="tel:+923438153682">03438153682</a><br>WhatsApp: <a href="https://wa.me/923438153682">+923438153682</a><br>Email: <a href="mailto:contact.beausial@gmail.com">contact.beausial@gmail.com</a></p>'),
+            },
+            'block_order': ['logo', 'about_text', 'contact_heading', 'contact_text'],
+        },
+        'menu_categories': {'type': 'menu', 'settings': {'menu': 'footer', 'heading': 'CATEGORIES', 'heading_preset': 'h4', 'show_as_accordion': True}, 'blocks': {}},
+        'menu_information': {'type': 'menu', 'settings': {'menu': 'footer-information', 'heading': 'INFORMATION', 'heading_preset': 'h4', 'show_as_accordion': True}, 'blocks': {}},
+        'signup': {
+            'type': 'group',
+            'settings': {'content_direction': 'column', 'gap': 12, 'width': 'fill'},
+            'blocks': {
+                'signup_heading': text('<h3>Hey Beautiful, Stay Connected</h3>', type_preset='h4'),
+                'signup_text': text('<p>Sign up for 5% off your first order and exclusive updates.</p>'),
+                'email': {'type': 'email-signup', 'settings': {'border_radius': 8, 'style_class': 'button', 'label': 'Sign up'}, 'blocks': {}},
+            },
+            'block_order': ['signup_heading', 'signup_text', 'email'],
+        },
+    },
+    'block_order': ['about', 'menu_categories', 'menu_information', 'signup'],
+    'settings': {'section_width': 'page-width', 'gap': 8, 'background_color': INK, 'padding-block-start': 40, 'padding-block-end': 30},
+}
+util = footer_group['sections'].get('utilities')
+if util:
+    util['settings'].update({'background_color': INK, 'padding-block-start': 10, 'padding-block-end': 30})
+    for b in util.get('blocks', {}).values():
+        if b['type'] == 'social-links':
+            b['settings'].update({'facebook_url': 'https://www.facebook.com/officialbeausial/', 'instagram_url': 'https://www.instagram.com/officialbeausial/'})
+save('sections/footer-group.json', footer_group)

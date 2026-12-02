@@ -100,21 +100,45 @@ const menus = {
     title: 'Main menu',
     items: linksIn(header).filter((l, i, all) => l.title === 'Shop All' || all.findIndex((x) => x.url === l.url) === i),
   },
+  // The footer has two columns: CATEGORIES (shop links) and INFORMATION (policies).
+  // Product cards from the cart drawer also sit after <footer>, so keep only these.
   footer: {
-    title: 'Footer menu',
-    // footer: menu links + policies, not product cards from the cart drawer
-    items: linksIn(footer).filter((l) => !l.url.startsWith('/products/') && l.title !== 'Continue shopping'),
+    title: 'Categories',
+    items: linksIn(footer).filter((l) => l.url.startsWith('/collections/') && l.title !== 'Continue shopping'),
+  },
+  'footer-information': {
+    title: 'Information',
+    items: linksIn(footer).filter((l) => l.url.startsWith('/policies/')),
   },
 };
-console.log(`Menus: main ${menus['main-menu'].items.length}, footer ${menus.footer.items.length}`);
+console.log(`Menus: main ${menus['main-menu'].items.length}, categories ${menus.footer.items.length}, information ${menus['footer-information'].items.length}`);
 
+// Theme images (banners, category circles, logo, favicon, social image, product-page
+// promo banner): every /cdn/shop/files/ image on the home page, a product page and a
+// collection page that isn't already a product image.
+const productImages = new Set(products.flatMap((p) => p.images.map((i) => noQuery(i.src).split('/').pop())));
+const pagesForFiles = [home];
+if (products[0]) pagesForFiles.push(await get(`/products/${products[0].handle}`, 'text'));
+pagesForFiles.push(await get('/collections/all-products', 'text'));
 const files = [];
-for (const [, src] of home.matchAll(/(?:src|srcset)="((?:https:)?\/\/[^"\s]*?\/cdn\/shop\/files\/[^"\s?]+)/g)) {
-  const url = noQuery(src);
-  const filename = decodeURIComponent(url.split('/').pop());
-  if (!files.some((f) => f.filename === filename)) files.push({ filename, src: url });
+for (const html of pagesForFiles) {
+  for (const [, src] of html.matchAll(/((?:https:)?\/\/[^"'\s]*?\/cdn\/shop\/files\/[^"'\s?&)]+|\/cdn\/shop\/files\/[^"'\s?&)]+)/g)) {
+    const url = noQuery(src);
+    const filename = decodeURIComponent(url.split('/').pop());
+    if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(filename)) continue;
+    if (files.some((f) => f.filename === filename)) continue;
+    // product photos come in with their products; keep the ones the theme itself uses (home page)
+    if (html !== home && productImages.has(filename)) continue;
+    files.push({ filename, src: url });
+  }
 }
-console.log(`Home page files: ${files.length}`);
+console.log(`Theme files: ${files.length}`);
+const theme = {
+  logo: files.find((f) => /logo/i.test(f.filename))?.filename || null,
+  favicon: files.find((f) => /favicon/i.test(f.filename))?.filename || null,
+  social_image: files.find((f) => /social_sharing/i.test(f.filename))?.filename || null,
+};
+console.log(`Logo ${theme.logo}, favicon ${theme.favicon}, social image ${theme.social_image}`);
 
 // --- write -----------------------------------------------------------------------------
 const content = {
@@ -158,6 +182,7 @@ const content = {
   policies,
   menus,
   files,
+  theme,
 };
 writeFileSync(join(here, 'content.json'), JSON.stringify(content, null, 2));
 console.log(`\nWrote ${join(here, 'content.json')}`);

@@ -1,0 +1,96 @@
+<div class="wcu-{{ section.id }}">
+  <div class="wcu__grid">
+    <div class="wcu__full">
+      <h2 class="wcu__heading is-upper" style="--hs-d:44px;--hs-m:25px;--ha:center;--hlh:0.8;--hls:-0.5px;--hf:inherit;--hw:700;">
+        {{ section.settings.heading }}
+      </h2>
+    </div>
+    {%- for block in section.blocks -%}
+      <div class="wcu__card" style="--is:60px;--ibg:#e0e0e0;--ic:#000000;" {{ block.shopify_attributes }}>
+        <div class="wcu__icon" aria-hidden="true">
+          {%- case block.settings.icon -%}
+            {%- when 'heart' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.5-8 11-8 11z"/></svg>
+            {%- when 'shield' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>
+            {%- when 'truck' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            {%- when 'gift' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8S10 3 8 4.5 9 8 12 8zm0 0s2-5 4-3.5S15 8 12 8z"/></svg>
+            {%- else -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+          {%- endcase -%}
+        </div>
+        <div class="wcu__body">
+          <h3 class="wcu__title">{{ block.settings.title }}</h3>
+          <div class="wcu__text">{{ block.settings.text }}</div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+.wcu-{{ section.id }}{background:#ffffff;padding:20px 6px 30px 6px;}
+.wcu-{{ section.id }} .wcu__grid{max-width:1800px;margin:0 auto;display:grid;grid-template-columns:repeat(1,1fr);gap:12px;}
+.wcu-{{ section.id }} .wcu__full{grid-column:1/-1;}
+.wcu-{{ section.id }} .wcu__heading{margin:0 0 6px;font-size:var(--hs-m);line-height:var(--hlh);letter-spacing:var(--hls);text-align:var(--ha);font-family:var(--hf);font-weight:var(--hw);}
+.wcu-{{ section.id }} .wcu__heading.is-upper{text-transform:uppercase;}
+.wcu-{{ section.id }} .wcu__card{display:flex;flex-direction:row;align-items:center;gap:16px;background:var(--cbg,#f9f7f5);border-radius:12px;padding:16px 16px 16px 16px;transition:transform .25s ease;}
+.wcu-{{ section.id }} .wcu__card:hover{transform:translateY(-4px);}
+.wcu-{{ section.id }} .wcu__icon{flex:0 0 auto;width:var(--is);height:var(--is);border-radius:50%;background:var(--ibg);color:var(--ic);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.wcu-{{ section.id }} .wcu__icon img{width:60%;height:60%;object-fit:contain;}
+.wcu-{{ section.id }} .wcu__icon svg{width:55%;height:55%;}
+.wcu-{{ section.id }} .wcu__body{text-align:left;min-width:0;}
+.wcu-{{ section.id }} .wcu__title{margin:0 0 2px;color:#000000;font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;letter-spacing:-0.5px;text-transform:uppercase;}
+.wcu-{{ section.id }} .wcu__text{color:#333333;font-family:inherit;font-weight:400;font-size:14px;line-height:1.2;letter-spacing:0px;}
+.wcu-{{ section.id }} .wcu__text p{margin:0;}
+.wcu-{{ section.id }} .wcu__link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#e91b0b;text-decoration:none;margin-top:4px;font-family:inherit;font-weight:400;font-size:12px;line-height:0.8;letter-spacing:0px;text-transform:uppercase;}
+.wcu-{{ section.id }} .wcu__link:hover{opacity:.75;}
+.wcu-{{ section.id }} .wcu__link:focus-visible,.wcu-{{ section.id }} .wcu__btn:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+.wcu-{{ section.id }} .wcu__link svg{width:22px;height:12px;}
+.wcu-{{ section.id }} .wcu__btnwrap{text-align:var(--ba);}
+.wcu-{{ section.id }} .wcu__btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--bpt) var(--bpr) var(--bpb) var(--bpl);background:var(--bb);color:var(--bt);border:2px solid var(--bb);border-radius:12px;text-decoration:none;font-family:var(--bf);font-weight:var(--bw);font-size:var(--bs);line-height:var(--blh);letter-spacing:var(--bls);}
+.wcu-{{ section.id }} .wcu__btn.is-upper{text-transform:uppercase;}
+.wcu-{{ section.id }} .wcu__btn.is-outline{background:transparent;color:var(--bb);}
+@media (min-width:750px){
+.wcu-{{ section.id }}{padding:20px 16px 32px 16px;}
+.wcu-{{ section.id }} .wcu__grid{grid-template-columns:repeat(2,1fr);}
+.wcu-{{ section.id }} .wcu__heading{font-size:var(--hs-d);}
+.wcu-{{ section.id }} .wcu__card{padding:24px 24px 24px 24px;}
+.wcu-{{ section.id }} .wcu__title{font-size:20px;}
+.wcu-{{ section.id }} .wcu__text{font-size:16px;}
+.wcu-{{ section.id }} .wcu__link{font-size:14px;}
+.wcu-{{ section.id }} .wcu__btn{font-size:var(--bs-d);}
+}
+@media (min-width:990px){
+.wcu-{{ section.id }} .wcu__grid{grid-template-columns:repeat(5,1fr);}
+.wcu-{{ section.id }} .wcu__card{flex-direction:column;align-items:flex-start;gap:20px;}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Why choose us",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "WHY BEAUSIAL" }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Reason",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "star",
+          "options": [
+            { "value": "heart", "label": "Heart" },
+            { "value": "shield", "label": "Shield (genuine)" },
+            { "value": "truck", "label": "Delivery" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "star", "label": "Star" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Why choose us" }]
+}
+{% endschema %}

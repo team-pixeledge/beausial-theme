@@ -106,8 +106,10 @@ async function importFiles() {
   console.log(`\nFiles (${content.files.length}) — the homepage, header and footer images`);
   for (const f of content.files) {
     const stem = f.filename.replace(/\.[a-z]+$/i, '');
-    const found = await gql(`query($q: String!) { files(first: 5, query: $q) { nodes { ... on MediaImage { id image { url } } } } }`, { q: `filename:${stem}` });
-    if (found.files.nodes.some((n) => n.image?.url?.includes(`/${f.filename}`))) { console.log(`  = ${f.filename}`); continue; }
+    const found = await gql(`query($q: String!) { files(first: 10, query: $q) { nodes { ... on MediaImage { id image { url } } } } }`, { q: `filename:${stem}` });
+    // Shopify often stores an uploaded .png / .webp as .jpg, so match the name without its extension.
+    const sameStem = (n) => (n.image?.url || '').split('?')[0].split('/').pop().replace(/\.[a-z]+$/i, '') === stem;
+    if (found.files.nodes.some(sameStem)) { console.log(`  = ${f.filename}`); continue; }
     const d = await gql(
       `mutation($files: [FileCreateInput!]!) { fileCreate(files: $files) { files { id } userErrors { field message } } }`,
       { files: [{ originalSource: f.src, filename: f.filename, contentType: 'IMAGE', alt: '', duplicateResolutionMode: 'RAISE_ERROR' }] },

@@ -1,0 +1,145 @@
+
+  @font-face {
+  font-family: Anton;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//beausial.com/cdn/fonts/anton/anton_n4.2ba6159dc1abf4f060e423ec24adc22041130b7f.woff2") format("woff2"),
+       url("//beausial.com/cdn/fonts/anton/anton_n4.4dfcf4cc9b33342f25e44f2b47f32840ec097e13.woff") format("woff");
+}
+
+  @font-face {
+  font-family: Anton;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//beausial.com/cdn/fonts/anton/anton_n4.2ba6159dc1abf4f060e423ec24adc22041130b7f.woff2") format("woff2"),
+       url("//beausial.com/cdn/fonts/anton/anton_n4.4dfcf4cc9b33342f25e44f2b47f32840ec097e13.woff") format("woff");
+}
+
+  @font-face {
+  font-family: Poppins;
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("//beausial.com/cdn/fonts/poppins/poppins_n5.ad5b4b72b59a00358afc706450c864c3c8323842.woff2") format("woff2"),
+       url("//beausial.com/cdn/fonts/poppins/poppins_n5.33757fdf985af2d24b32fcd84c9a09224d4b2c39.woff") format("woff");
+}
+
+  @font-face {
+  font-family: Poppins;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("//beausial.com/cdn/fonts/poppins/poppins_n6.aa29d4918bc243723d56b59572e18228ed0786f6.woff2") format("woff2"),
+       url("//beausial.com/cdn/fonts/poppins/poppins_n6.5f815d845fe073750885d5b7e619ee00e8111208.woff") format("woff");
+}
+
+  @font-face {
+  font-family: Poppins;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("//beausial.com/cdn/fonts/poppins/poppins_n7.56758dcf284489feb014a026f3727f2f20a54626.woff2") format("woff2"),
+       url("//beausial.com/cdn/fonts/poppins/poppins_n7.f34f55d9b3d3205d2cd6f64955ff4b36f0cfd8da.woff") format("woff");
+}
+
+
+  #ta-template--28746912432356__trending_showcase_Eg6RCb {
+    --ta-bg: #ffffff;
+    --ta-pt: 40px;
+    --ta-pb: 40px;
+    --ta-cw: 300px;
+    --ta-radius: 10px;
+    --ta-border: 0px solid #ffffff;
+    --ta-shadow: 0 6px 18px rgba(0,0,0,.12);
+    --ta-trans: 700ms;
+    --ta-ratio: 3 / 4;
+    --ta-head-gap: 0px;
+    --ta-grid: #dfdfdf;
+    --ta-grid-size: 60px;
+    --ta-script-size: 52px;
+    --ta-title-size: 64px;
+    --ta-sub-size: 14px;
+    --ta-brand-size: 12px;
+    --ta-offer-size: 20px;
+  }
+  @media (max-width: 749px) {
+    #ta-template--28746912432356__trending_showcase_Eg6RCb {
+      --ta-pt: 30px;
+      --ta-pb: 30px;
+      --ta-cw: 240px;
+      --ta-script-size: 34px;
+      --ta-title-size: 40px;
+      --ta-sub-size: 12px;
+      --ta-brand-size: 9px;
+      --ta-offer-size: 13px;
+    }
+  }
+
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__head { text-align: center; }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__script {
+    font-family: Anton, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #000000;
+    transform: rotate(0deg);
+    margin-bottom: 8px;
+  }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__title {
+    font-family: Anton, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #000000;
+    letter-spacing: 0px;
+    text-transform: uppercase;
+  }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__sub {
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    color: #111111;
+  }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__stage-wrap { text-align: center; }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__label {
+    font-family: Poppins, sans-serif;
+    width: 85%;
+    bottom: 14px;
+    background: Liquid error (sections/trending-showcase line 96): Alpha must be a float between 0 and 1;
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-radius: 8px;
+    text-align: center;
+    left: 0; right: 0; margin-inline: auto;
+  }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__brand {
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__offer {
+    color: #ffffff;
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+  }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__img { object-fit: cover; object-position: center; }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__card::after {
+    background: linear-gradient(to top, rgba(0,0,0,0.1), transparent 55%);
+  }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__badge { background: #e91b0b; color: #ffffff; }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__arrow {
+    width: 32px; height: 32px;
+    background: #ffffff; color: #111111;
+  }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__dots { justify-content: center; order: -1; }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__dot { background: #d2d2d2; }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__dot.is-active { background: #222222; }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__btn-wrap { text-align: center; }
+  #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__btn {
+    background: #e91b0b; color: #ffffff; border-radius: 10px;
+    font-family: Poppins, sans-serif;
+  }
+  
+    @media (max-width: 749px) { #ta-template--28746912432356__trending_showcase_Eg6RCb .ta__arrow { display: none; } }
+  
+  
+  

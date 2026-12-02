@@ -1,0 +1,449 @@
+<section
+  id="cs-{{ section.id }}"
+  class="cs"
+  aria-roledescription="carousel"
+  aria-label="{{ section.settings.label | escape }}"
+  data-loop="true"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-delay="{{ section.settings.delay | times: 1000 }}"
+  data-hover="true"
+  data-drag="true"
+>
+  <div class="cs__stage">
+    <div class="cs__track" tabindex="0" aria-label="{{ section.settings.label | escape }}">
+      {%- for block in section.blocks -%}
+        <div
+          class="cs__slide"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ forloop.index }} / {{ forloop.length }}"
+          style="--tc:#ffffff;--bc:#ffffff;--btc:#111111;--oc:#000000;--oo:0.0;--jc:flex-start;--ai:center;--ta:left;--hs:36px;--hsm:20px;--ss:16px;--cw:60%;--cp:32px;--cpm:14px;"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image -%}
+            <picture>
+              {%- if block.settings.image_mobile -%}
+                <source media="(max-width: 749px)" srcset="{{ block.settings.image_mobile | image_url: width: 750 }} 750w, {{ block.settings.image_mobile | image_url: width: 1100 }} 1100w" sizes="91vw">
+              {%- endif -%}
+              {%- if forloop.first -%}
+                {{ block.settings.image | image_url: width: 1600 | image_tag: widths: '600, 800, 1100, 1400, 1600', sizes: '(min-width: 750px) 67vw, 91vw', class: 'cs__img', alt: block.settings.alt, loading: 'eager', fetchpriority: 'high', decoding: 'async', draggable: 'false' }}
+              {%- else -%}
+                {{ block.settings.image | image_url: width: 1600 | image_tag: widths: '600, 800, 1100, 1400, 1600', sizes: '(min-width: 750px) 67vw, 91vw', class: 'cs__img', alt: block.settings.alt, loading: 'lazy', decoding: 'async', draggable: 'false' }}
+              {%- endif -%}
+            </picture>
+          {%- else -%}
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'cs__img' }}
+          {%- endif -%}
+          <div class="cs__overlay"></div>
+          {%- if block.settings.link != blank -%}
+            <a class="cs__link" href="{{ block.settings.link }}" aria-label="{{ block.settings.alt | default: 'Slide' | escape }}" draggable="false"></a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.blocks.size > 1 -%}
+      <div class="cs__dots cs__dots--overlay" role="group" aria-label="Slide navigation">
+        {%- for block in section.blocks -%}
+          <button type="button" class="cs__dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+#cs-{{ section.id }} {
+    --max: 100000px;
+    --px: 20px;
+    --pt: 16px;
+    --pb: 16px;
+    --spv: 1.5;
+    --gc: 1;
+    --gap: 14px;
+    --r: 14px;
+    --ar: 2.7299;
+    --fit: contain;
+    --sbg: #fff9ec;
+    --speed: 200ms;
+    --as: 42px;
+    --abg: #ffffff;
+    --ac: #111111;
+    --ds: 6px;
+    --dc: #e5e5e5;
+    --dac: #fbfaf8;
+    --br: 0px;
+    --pad: calc(max(0px, (100% - var(--max)) / 2) + var(--px));
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--pt) 0 var(--pb);background: #ffffff;}
+  #cs-{{ section.id }} *,
+  #cs-{{ section.id }} *::before,
+  #cs-{{ section.id }} *::after { box-sizing: border-box; }
+
+  @media (max-width: 749px) {
+    #cs-{{ section.id }} {
+      --px: 10px;
+      --pt: 8px;
+      --pb: 8px;
+      --spv: 1.1;
+      --gc: 1;
+      --gap: 8px;
+      --r: 10px;
+      --ar: 2.7299;
+    }#cs-{{ section.id }} .cs__arrow { display: none; }}
+
+  #cs-{{ section.id }} .cs__stage { position: relative; }
+  #cs-{{ section.id }} .cs__track {
+    position: relative;
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0 var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--pad);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+  }
+  #cs-{{ section.id }} .cs__track::-webkit-scrollbar { display: none; }
+  #cs-{{ section.id }} .cs__track.is-drag,
+  #cs-{{ section.id }} .cs__track.is-anim { scroll-snap-type: none; }
+  #cs-{{ section.id }} .cs__track.is-drag { cursor: grabbing; user-select: none; }
+  #cs-{{ section.id }} .cs__track:focus-visible { outline: 3px solid #1a73e8; outline-offset: -3px; }
+
+  #cs-{{ section.id }} .cs__slide {
+    position: relative;
+    flex: 0 0 calc((100% - 2 * var(--pad) - var(--gc) * var(--gap)) / var(--spv));
+    aspect-ratio: var(--ar);
+    border-radius: var(--r);
+    overflow: hidden;
+    background: var(--sbg);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    isolation: isolate;
+  }
+  #cs-{{ section.id }} .cs__slide picture { position: absolute; inset: 0; display: block; }
+  #cs-{{ section.id }} .cs__img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: var(--fit); display: block;
+    -webkit-user-drag: none; user-select: none;
+  }
+  #cs-{{ section.id }} .cs__overlay { position: absolute; inset: 0; background: var(--oc); opacity: var(--oo); pointer-events: none; z-index: 1; }
+  #cs-{{ section.id }} .cs__link { position: absolute; inset: 0; z-index: 2; }
+
+  #cs-{{ section.id }} .cs__content {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; justify-content: var(--jc); align-items: var(--ai);
+    padding: var(--cp); pointer-events: none;
+  }
+  #cs-{{ section.id }} .cs__inner { max-width: var(--cw); text-align: var(--ta); color: var(--tc); }
+  #cs-{{ section.id }} .cs__heading { margin: 0; font-size: var(--hs); line-height: 1.1; font-weight: 800; color: inherit; overflow-wrap: anywhere; }
+  #cs-{{ section.id }} .cs__sub { margin: 8px 0 0; font-size: var(--ss); line-height: 1.4; color: inherit; }
+  #cs-{{ section.id }} .cs__btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 14px; padding: 11px 24px;
+    border-radius: var(--br); background: var(--bc); color: var(--btc);
+    font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none;
+    pointer-events: auto; transition: transform .2s ease;
+  }
+  #cs-{{ section.id }} .cs__btn:hover { transform: translateY(-2px); }
+  @media (max-width: 749px) {
+    #cs-{{ section.id }} .cs__content { padding: var(--cpm); }
+    #cs-{{ section.id }} .cs__heading { font-size: var(--hsm); }
+    #cs-{{ section.id }} .cs__sub { font-size: 13px; }
+    #cs-{{ section.id }} .cs__btn { padding: 9px 18px; font-size: 13px; margin-top: 10px; }
+  }
+
+  #cs-{{ section.id }} .cs__arrow {
+    position: absolute; top: 50%; z-index: 5;
+    width: var(--as); height: var(--as);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; border: 0; border-radius: 50%;
+    background: var(--abg); color: var(--ac);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+    cursor: pointer; transform: translateY(-50%);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  #cs-{{ section.id }} .cs__arrow:hover { transform: translateY(-50%) scale(1.08); }
+  #cs-{{ section.id }} .cs__arrow[disabled] { opacity: .35; cursor: default; pointer-events: none; }
+  #cs-{{ section.id }} .cs__arrow--prev { left: calc(var(--pad) + 10px); }
+  #cs-{{ section.id }} .cs__arrow--next { right: calc(var(--pad) + 10px); }
+  #cs-{{ section.id }} .cs__arrow svg { width: 40%; height: 40%; display: block; }
+
+  #cs-{{ section.id }} .cs__dots { display: flex; justify-content: center; align-items: center; gap: 8px; padding-top: 14px; }
+  #cs-{{ section.id }} .cs__dots--overlay {
+    position: absolute; left: 50%; bottom: 3px; z-index: 6;
+    transform: translateX(-50%);
+    padding: 3px 3px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0);
+    width: max-content; max-width: calc(100% - 24px);
+  }
+  #cs-{{ section.id }} .cs__dot {
+    position: relative; width: var(--ds); height: var(--ds);
+    padding: 0; border: 0; border-radius: 999px;
+    background: var(--dc); cursor: pointer;
+    transition: width var(--speed) ease, background-color var(--speed) ease;
+  }
+  #cs-{{ section.id }} .cs__dot[hidden] { display: none; }
+  #cs-{{ section.id }} .cs__dot::before { content: ''; position: absolute; inset: -8px; }
+  #cs-{{ section.id }} .cs__dot.is-active { width: calc(var(--ds) * 2.6); background: var(--dac); }
+
+  #cs-{{ section.id }} .cs__arrow:focus-visible,
+  #cs-{{ section.id }} .cs__dot:focus-visible,
+  #cs-{{ section.id }} .cs__btn:focus-visible,
+  #cs-{{ section.id }} .cs__link:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+  #cs-{{ section.id }} .cs__empty { margin: 0 var(--px); padding: 60px 20px; text-align: center; background: #f3f3f3; border-radius: var(--r); }
+  @media (prefers-reduced-motion: reduce) {
+    #cs-{{ section.id }} .cs__dot,
+    #cs-{{ section.id }} .cs__arrow,
+    #cs-{{ section.id }} .cs__btn { transition: none; }
+  }
+</style>
+
+<script>
+(function () {
+    var root = document.getElementById('cs-{{ section.id }}');
+    if (!root) return;
+    var track = root.querySelector('.cs__track');
+    if (!track) return;
+    var slides = [].slice.call(track.children);
+    var dots = [].slice.call(root.querySelectorAll('.cs__dot'));
+    var prevBtn = root.querySelector('.cs__arrow--prev');
+    var nextBtn = root.querySelector('.cs__arrow--next');
+    if (slides.length < 2) { track.style.cursor = 'default'; return; }
+
+    var loop = root.getAttribute('data-loop') === 'true';
+    var auto = root.getAttribute('data-autoplay') === 'true';
+    var delay = parseInt(root.getAttribute('data-delay'), 10) || 5000;
+    var hoverPause = root.getAttribute('data-hover') === 'true';
+    var dragOn = root.getAttribute('data-drag') === 'true';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var pos = [], cur = 0, timer = 0, raf = 0, anim = 0;
+    var paused = false, visible = true, drag = null, moved = false;
+
+    function padLeft() { return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
+
+    function targetOf(slide) {
+      var max = track.scrollWidth - track.clientWidth;
+      return Math.min(Math.max(slide.offsetLeft - padLeft(), 0), max);
+    }
+
+    function nearest() {
+      var l = track.scrollLeft, best = 0, d = Infinity;
+      for (var i = 0; i < pos.length; i++) {
+        var x = Math.abs(pos[i] - l);
+        if (x < d) { d = x; best = i; }
+      }
+      return best;
+    }
+
+    function update() {
+      cur = nearest();
+      dots.forEach(function (d, i) {
+        var on = i === cur;
+        d.classList.toggle('is-active', on);
+        if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      if (!loop) {
+        if (prevBtn) prevBtn.disabled = cur === 0;
+        if (nextBtn) nextBtn.disabled = cur >= pos.length - 1;
+      }
+    }
+
+    function measure() {
+      pos = [];
+      slides.forEach(function (s) {
+        var t = targetOf(s);
+        if (!pos.length || t - pos[pos.length - 1] > 2) pos.push(t);
+      });
+      dots.forEach(function (d, i) { d.hidden = i >= pos.length; });
+      update();
+    }
+
+    function cancelAnim() {
+      if (anim) { cancelAnimationFrame(anim); anim = 0; }
+      track.classList.remove('is-anim');
+    }
+
+    function animateTo(x) {
+      cancelAnim();
+      var from = track.scrollLeft;
+      var dist = x - from;
+      if (Math.abs(dist) < 1) return;
+      if (reduce) { track.scrollLeft = x; return; }
+      var dur = 550, t0 = null;
+      track.classList.add('is-anim');
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        track.scrollLeft = from + dist * e;
+        if (p < 1) {
+          anim = requestAnimationFrame(step);
+        } else {
+          anim = 0;
+          track.scrollLeft = x;
+          track.classList.remove('is-anim');
+        }
+      }
+      anim = requestAnimationFrame(step);
+    }
+
+    function go(i) {
+      if (!pos.length) return;
+      if (i < 0) i = loop ? pos.length - 1 : 0;
+      if (i > pos.length - 1) i = loop ? 0 : pos.length - 1;
+      animateTo(pos[i]);
+    }
+
+    function stop() { clearTimeout(timer); }
+
+    function play() {
+      stop();
+      if (!auto || paused || !visible || document.hidden || pos.length < 2) return;
+      timer = setTimeout(function () {
+        if (!root.isConnected) return;
+        var n = cur + 1;
+        if (n > pos.length - 1) {
+          if (!loop) return;
+          n = 0;
+        }
+        go(n);
+        play();
+      }, delay);
+    }
+
+    track.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; update(); });
+    }, { passive: true });
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(cur - 1); play(); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(cur + 1); play(); });
+    dots.forEach(function (d) {
+      d.addEventListener('click', function () { go(parseInt(d.getAttribute('data-index'), 10)); play(); });
+    });
+
+    if (dragOn) {
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        cancelAnim();
+        drag = { x: e.clientX, s: track.scrollLeft, m: false };
+      });
+      track.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x;
+        if (!drag.m && Math.abs(dx) > 5) {
+          drag.m = true;
+          track.classList.add('is-drag');
+        }
+        if (drag.m) track.scrollLeft = drag.s - dx;
+      });
+      var endDrag = function () {
+        if (!drag) return;
+        var was = drag.m;
+        drag = null;
+        if (was) {
+          moved = true;
+          track.classList.remove('is-drag');
+          go(nearest());
+          setTimeout(function () { moved = false; }, 0);
+          play();
+        }
+      };
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointerleave', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+      track.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+    }
+
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { go(cur - 1); play(); }
+      else if (e.key === 'ArrowRight') { go(cur + 1); play(); }
+    });
+
+    if (hoverPause) {
+      root.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse') { paused = true; stop(); }
+      });
+      root.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'mouse') { paused = false; play(); }
+      });
+    }
+
+    function touchStart() { paused = true; stop(); cancelAnim(); }
+    function touchEnd() { paused = false; play(); }
+    track.addEventListener('touchstart', touchStart, { passive: true });
+    track.addEventListener('touchend', touchEnd, { passive: true });
+    track.addEventListener('touchcancel', touchEnd, { passive: true });
+
+    root.addEventListener('focusin', function (e) {
+      var kb = false;
+      try { kb = e.target.matches(':focus-visible'); } catch (err) {}
+      if (kb) { paused = true; stop(); }
+    });
+    root.addEventListener('focusout', function () { paused = false; play(); });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!root.isConnected) return;
+      if (document.hidden) stop(); else play();
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) play(); else stop();
+      }, { threshold: 0.2 }).observe(root);
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(measure).observe(track);
+    } else {
+      window.addEventListener('resize', measure);
+    }
+
+    root.addEventListener('shopify:block:select', function (e) {
+      var i = slides.indexOf(e.target);
+      if (i < 0) return;
+      paused = true;
+      stop();
+      cancelAnim();
+      track.scrollLeft = targetOf(slides[i]);
+    });
+    root.addEventListener('shopify:block:deselect', function () { paused = false; play(); });
+
+    measure();
+    window.addEventListener('load', measure);
+    play();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Slideshow carousel",
+  "class": "cs-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Carousel label (screen readers)", "default": "Offers" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "delay", "label": "Seconds per slide", "min": 2, "max": 10, "step": 1, "default": 3 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
+        { "type": "text", "id": "alt", "label": "Image description", "info": "Read by screen readers and search engines, e.g. \"Skincare sale\"" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Slideshow carousel" }]
+}
+{% endschema %}

@@ -1,0 +1,203 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:names.footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "about": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 12,
+            "width": "fill"
+          },
+          "blocks": {
+            "logo": {
+              "type": "logo",
+              "settings": {
+                "unit": "pixel",
+                "pixel_height": 35
+              },
+              "blocks": {}
+            },
+            "about_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p><strong>Beausial</strong> is Pakistan's online store for skincare and haircare. Order easily, pay on delivery.</p>",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "contact_heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Contact Us</h3>",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "contact_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Phone: <a href=\"tel:+923438153682\">03438153682</a><br>WhatsApp: <a href=\"https://wa.me/923438153682\">+923438153682</a><br>Email: <a href=\"mailto:contact.beausial@gmail.com\">contact.beausial@gmail.com</a></p>",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "logo",
+            "about_text",
+            "contact_heading",
+            "contact_text"
+          ]
+        },
+        "menu_categories": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer",
+            "heading": "CATEGORIES",
+            "heading_preset": "h4",
+            "show_as_accordion": true
+          },
+          "blocks": {}
+        },
+        "menu_information": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer-information",
+            "heading": "INFORMATION",
+            "heading_preset": "h4",
+            "show_as_accordion": true
+          },
+          "blocks": {}
+        },
+        "signup": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 12,
+            "width": "fill"
+          },
+          "blocks": {
+            "signup_heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Hey Beautiful, Stay Connected</h3>",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "signup_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Sign up for 5% off your first order and exclusive updates.</p>",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "email": {
+              "type": "email-signup",
+              "settings": {
+                "border_radius": 8,
+                "style_class": "button",
+                "label": "Sign up"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "signup_heading",
+            "signup_text",
+            "email"
+          ]
+        }
+      },
+      "block_order": [
+        "about",
+        "menu_categories",
+        "menu_information",
+        "signup"
+      ],
+      "settings": {
+        "section_width": "page-width",
+        "gap": 8,
+        "background_color": "#111111",
+        "padding-block-start": 40,
+        "padding-block-end": 30
+      }
+    },
+    "utilities": {
+      "type": "footer-utilities",
+      "blocks": {
+        "copyright": {
+          "type": "footer-copyright",
+          "settings": {
+            "show_powered_by": true,
+            "font_size": "0.75rem",
+            "case": "none"
+          }
+        },
+        "policy_list": {
+          "type": "footer-policy-list",
+          "settings": {
+            "font_size": "0.75rem",
+            "case": "none"
+          }
+        },
+        "social_icons": {
+          "type": "social-links",
+          "settings": {
+            "facebook_url": "https://www.facebook.com/officialbeausial/",
+            "instagram_url": "https://www.instagram.com/officialbeausial/",
+            "youtube_url": "https://www.youtube.com",
+            "tiktok_url": "https://www.tiktok.com",
+            "twitter_url": "https://www.twitter.com"
+          }
+        }
+      },
+      "block_order": [
+        "copyright",
+        "policy_list",
+        "social_icons"
+      ],
+      "settings": {
+        "section_width": "page-width",
+        "gap": 24,
+        "background_color": "#111111",
+        "divider_thickness": 1,
+        "padding-block-start": 10,
+        "padding-block-end": 30
+      }
+    }
+  },
+  "order": [
+    "footer",
+    "utilities"
+  ]
+}
