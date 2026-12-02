@@ -77,12 +77,14 @@
             "featured_products_aspect_ratio": "4 / 5",
             "featured_collections_aspect_ratio": "16 / 9",
             "image_border_radius": 0,
-            "navigation_bar": false,
+            "navigation_bar": true,
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
             "drawer_dividers": false,
             "background_color": "#ffffff",
-            "text_color": "#000000"
+            "text_color": "#000000",
+            "background_color_navigation_bar": "#ffffff",
+            "text_color_navigation_bar": "#000000"
           },
           "blocks": {}
         }

@@ -73,6 +73,10 @@ hdr['blocks']['header-menu']['settings'].update({
     'menu_style': 'text',
     'background_color': '#ffffff',
     'text_color': BLACK,
+    # mobile: scrollable menu row under the header, as on beausial.com
+    'navigation_bar': True,
+    'background_color_navigation_bar': '#ffffff',
+    'text_color_navigation_bar': BLACK,
 })
 header_group['sections'] = {
     'marquee_announcement_bar_Uf6b8Y': {
@@ -311,3 +315,124 @@ if util:
         if b['type'] == 'social-links':
             b['settings'].update({'facebook_url': 'https://www.facebook.com/officialbeausial/', 'instagram_url': 'https://www.instagram.com/officialbeausial/'})
 save('sections/footer-group.json', footer_group)
+
+# ----------------------------------------------------------------------------- product page
+product = load('templates/product.json')
+main = product['sections']['main']
+main['settings'].update({'desktop_media_position': 'left', 'equal_columns': True, 'gap': 32})
+gallery = main['blocks']['media-gallery']['settings']
+gallery.update({'media_presentation': 'carousel', 'slideshow_mobile_controls_style': 'thumbnails',
+                'thumbnail_position': 'bottom', 'aspect_ratio': '1', 'media_fit': 'cover', 'media_radius': 8,
+                'constrain_to_viewport': False, 'zoom': True})
+details = main['blocks']['product-details']
+details['settings'].update({'gap': 16, 'padding-block-start': 16, 'padding-block-end': 24})
+db = details['blocks']
+
+head = db['group_icgrde']
+head['settings']['gap'] = 8
+title = head['blocks'].pop('text_xpVMaM')
+title['settings'].update({'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '2rem',
+                          'line_height': 'tight', 'letter_spacing': 'tight', 'width': '100%', 'padding-block-start': 2})
+head['blocks'] = {
+    'text_xrnftG': title,
+    'sale_badge_3AFF6R': {'type': 'sale-badge', 'settings': {'accent': RED, 'price_size': 25, 'compare_size': 18, 'bounce': True}, 'blocks': {}},
+}
+head['block_order'] = ['text_xrnftG', 'sale_badge_3AFF6R']
+
+db['divider_VJhene']['settings'].update({'thickness': 2, 'corner_radius': 'rounded', 'divider_color': BLACK, 'width_percent': 90})
+bb = db['buy_buttons_eYQEYi']
+bb['settings'].update({'stacking': False, 'show_pickup_availability': False})
+bb['blocks']['add-to-cart']['settings'] = {'style_class': 'button-custom', 'custom_button_background': BLACK,
+                                           'custom_button_text': '#ffffff', 'custom_button_border': BLACK}
+
+
+def trust_item(key, icon, label):
+    return key, {
+        'type': 'group',
+        'settings': {'content_direction': 'column', 'vertical_on_mobile': True, 'horizontal_alignment_flex_direction_column': 'center',
+                     'vertical_alignment_flex_direction_column': 'center', 'gap': 4, 'width': 'fill', 'width_mobile': 'fill', 'height': 'fit'},
+        'blocks': {
+            f'{key}_icon': {'type': 'icon', 'settings': {'icon': icon, 'width': 40}, 'blocks': {}},
+            f'{key}_text': {'type': 'text', 'settings': {'text': f'<p>{label}</p>', 'type_preset': 'custom', 'font': 'var(--font-body--family)',
+                                                          'font_size': '0.75rem', 'line_height': 'tight', 'alignment': 'center', 'width': 'fit-content'}, 'blocks': {}},
+        },
+        'block_order': [f'{key}_icon', f'{key}_text'],
+    }
+
+
+trust = dict([trust_item('icon_b4EWnz', 'truck', 'Free Delivery'), trust_item('icon_3GUJ8P', 'check_box', '100% Authentic'),
+              trust_item('icon_E3pD4W', 'whatsapp', 'Quick response'), trust_item('icon_KdBG6r', 'lock', 'Secure payment')])
+db['group_QeD6Lh'] = {
+    'type': 'group',
+    'settings': {'content_direction': 'row', 'vertical_on_mobile': False, 'horizontal_alignment': 'center', 'vertical_alignment': 'center',
+                 'gap': 4, 'width': 'fill', 'width_mobile': 'fill', 'height': 'fit', 'border': 'solid', 'border_width': 1,
+                 'border_opacity': 100, 'border_radius': 10,
+                 'padding-block-start': 10, 'padding-block-end': 10, 'padding-inline-start': 10, 'padding-inline-end': 10},
+    'blocks': trust,
+    'block_order': list(trust),
+}
+db['image_yUmgFy'] = {'type': 'image', 'settings': {'image': img('Get_5_OFF_c370a82a-d4e0-4b02-87c8-9c3f219f8cc2.jpg'), 'image_ratio': 'adapt',
+                                                     'width': 'fill', 'width_mobile': 'fill', 'height': 'fit', 'border_radius': 8,
+                                                     'link': '/pages/contact'}, 'blocks': {}}
+db.pop('variant_picker_R3rGDr', None)  # live products are single-variant; the live page has no picker
+details['block_order'] = ['group_icgrde', 'divider_VJhene', 'buy_buttons_eYQEYi', 'group_QeD6Lh', 'image_yUmgFy', 'text_aEtTtq']
+
+faqs = [
+    ('How to place an order?', '<ul><li>Browse Products: Explore our website and click on items for details.</li><li>Add to Cart: Click “Add to Cart” for the products you want.</li><li>Review Cart: Check your selected items and total.</li><li>Checkout: Enter shipping and contact details.</li><li>Payment: Choose a payment method (COD).</li><li>Place Order: Confirm and place your order.</li></ul>'),
+    ('Do you offer delivery across Pakistan?', '<p>Yes. We deliver nationwide. Orders are usually processed within 24 hours and delivered within 2–4 working days, depending on your location.</p>'),
+    ('What payment methods do you accept?', '<p>Currently, we offer Cash on Delivery (COD). More payment options are coming soon.</p>'),
+    ('Are your products 100% authentic?', '<p>Yes. We sell 100% original products sourced from trusted and verified suppliers.</p>'),
+    ('How can I contact Beausial?', '<p>You can contact our support team via <strong>WhatsApp: </strong><strong>+92 3438153682</strong></p>'),
+]
+rows = {f'row_{i}': {'type': '_accordion-row', 'settings': {'heading': q, 'open_by_default': False},
+                     'blocks': {f'row_{i}_text': {'type': 'text', 'settings': {'text': a, 'type_preset': 'rte', 'width': '100%'}, 'blocks': {}}},
+                     'block_order': [f'row_{i}_text']} for i, (q, a) in enumerate(faqs)}
+product_sections = {
+    'main': main,
+    'section_BbejPg': {
+        'type': 'section',
+        'blocks': {
+            'faq_heading': {'type': 'text', 'settings': {'text': '<h2>STORE FAQs</h2>', 'type_preset': 'custom', 'font': 'var(--font-heading--family)',
+                                                          'font_size': '2rem', 'line_height': 'tight', 'width': '100%'}, 'blocks': {}},
+            'faq': {'type': 'accordion', 'settings': {'icon': 'caret', 'dividers': True, 'type_preset': 'h3'}, 'blocks': rows, 'block_order': list(rows)},
+        },
+        'block_order': ['faq_heading', 'faq'],
+        'settings': {'content_direction': 'column', 'gap': 16, 'section_width': 'page-width', 'padding-block-start': 20, 'padding-block-end': 20},
+    },
+    'marquee_dpA6PB': {
+        'type': 'marquee',
+        'blocks': {f'm_{i}': {'type': 'text', 'settings': {'text': f'<p>{t}</p>', 'type_preset': 'custom', 'font': 'var(--font-body--family)',
+                                                          'font_size': '1.25rem', 'wrap': 'nowrap', 'width': 'fit-content', 'text_color': '#ffffff'}}
+                   for i, t in enumerate(['2000+ Happy Customers', 'Flat 50% OFF', 'Free Delivery Available', '100% Authentic Products'])},
+        'block_order': [f'm_{i}' for i in range(4)],
+        'settings': {'background_color': '#cb1f12', 'padding-block-start': 10, 'padding-block-end': 10, 'gap_between_elements': 35},
+    },
+}
+recs = product['sections']['product_recommendations_qggXJq']
+for b in recs.get('blocks', {}).values():
+    if b.get('type') in ('text', '_product-list-text') or 'text' in b.get('settings', {}):
+        if 'text' in b['settings']:
+            b['settings'].update({'text': '<h3>You may also like&nbsp;</h3>'})
+recs['settings'].update({'columns': 6, 'mobile_columns': '2', 'max_products': 6})
+product_sections['product_recommendations_qggXJq'] = recs
+product['sections'] = product_sections
+product['order'] = ['main', 'section_BbejPg', 'marquee_dpA6PB', 'product_recommendations_qggXJq']
+save('templates/product.json', product)
+
+# ----------------------------------------------------------------------------- collection page
+collection = load('templates/collection.json')
+title_sec = collection['sections']['section']
+title_sec['settings'].update({'gap': 4, 'padding-block-start': 10, 'padding-block-end': 15})
+for b in title_sec['blocks'].values():
+    if 'collection.title' in b['settings'].get('text', ''):
+        b['settings'].update({'font': 'var(--font-heading--family)'})
+grid = collection['sections']['main']
+grid['blocks']['filters']['settings']['filter_style'] = 'horizontal'
+card = grid['blocks']['product-card']
+card['blocks']['card-gallery']['settings'].update({'image_ratio': 'portrait', 'border_radius': 8})
+for b in card['blocks'].values():
+    if b['type'] == 'product-title':
+        b['settings'].update({'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1rem', 'line_height': 'tight'})
+    if b['type'] == 'price':
+        b['settings'].update({'type_preset': 'custom', 'font': 'var(--font-body--family)', 'font_size': '1rem'})
+save('templates/collection.json', collection)

@@ -1,0 +1,55 @@
+{%- comment -%}
+  Beausial: product price with the compare-at price and a "% OFF" pill, as on beausial.com.
+  Rebuilt from the live block (same sizes, colours and bounce animation).
+{%- endcomment -%}
+{%- liquid
+  assign product = closest.product
+  assign variant = product.selected_or_first_available_variant
+  assign price = variant.price
+  assign compare = variant.compare_at_price
+  assign bid = block.id
+-%}
+<style>
+  .price-container-{{ bid }} { display: flex; flex-direction: column; gap: 0; align-items: flex-start; }
+  .price-row-{{ bid }} { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .price-current-{{ bid }} { font-size: {{ block.settings.price_size }}px; font-weight: 500; color: {{ block.settings.accent }}; line-height: 1; }
+  .price-compare-{{ bid }} { font-size: {{ block.settings.compare_size }}px; color: #767676; text-decoration: line-through; line-height: 1; }
+  .discount-badge-{{ bid }} { background-color: {{ block.settings.accent }}; color: #ffffff; padding: 6px 8px; border-radius: 8px; font-size: {{ block.settings.compare_size }}px; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+  @keyframes sale-badge-bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+  .discount-text-{{ bid }} { display: inline-block; {% if block.settings.bounce %}animation: sale-badge-bounce 2s ease-in-out 1s infinite forwards;{% endif %} }
+  @media (prefers-reduced-motion: reduce) { .discount-text-{{ bid }} { animation: none; } }
+  @media (max-width: 749px) {
+    .price-current-{{ bid }} { font-size: {{ block.settings.price_size | times: 0.85 }}px; }
+    .price-compare-{{ bid }}, .discount-badge-{{ bid }} { font-size: {{ block.settings.compare_size | times: 0.85 }}px; }
+    .discount-badge-{{ bid }} { padding: 5.1px 6.8px; }
+  }
+</style>
+<div class="price-container-{{ bid }}" {{ block.shopify_attributes }}>
+  <div class="price-row-{{ bid }}">
+    <span class="price-current-{{ bid }}">
+      <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>{{ price | money }}
+    </span>
+    {%- if compare > price -%}
+      <span class="price-compare-{{ bid }}">
+        <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>{{ compare | money }}
+      </span>
+      {%- assign saving_percent = compare | minus: price | times: 100.0 | divided_by: compare | round -%}
+      <span class="discount-badge-{{ bid }}"><span class="discount-text-{{ bid }}">{{ saving_percent }}% OFF</span></span>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sale price badge",
+  "tag": "section",
+  "class": "section-product-price",
+  "settings": [
+    { "type": "color", "id": "accent", "label": "Price and badge colour", "default": "#e91b0b" },
+    { "type": "range", "id": "price_size", "label": "Price size", "min": 14, "max": 40, "step": 1, "unit": "px", "default": 25 },
+    { "type": "range", "id": "compare_size", "label": "Compare price and badge size", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 18 },
+    { "type": "checkbox", "id": "bounce", "label": "Bounce the badge", "default": true }
+  ],
+  "presets": [{ "name": "Sale price badge" }]
+}
+{% endschema %}
