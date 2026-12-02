@@ -176,7 +176,8 @@ async function importCollections() {
     const ids = await productIds(c.products);
     const existing = await gql(`query($h: String!) { collectionByIdentifier(identifier: { handle: $h }) { id } }`, { h: c.handle });
     let id = existing.collectionByIdentifier?.id;
-    const input = { title: c.title, handle: c.handle, descriptionHtml: c.description || '' };
+    // MANUAL + the live order below, so product lists show the same products as beausial.com.
+    const input = { title: c.title, handle: c.handle, descriptionHtml: c.description || '', sortOrder: 'MANUAL' };
     if (c.image) input.image = { src: c.image, altText: c.title };
     if (id) {
       const d = await gql(`mutation($input: CollectionInput!) { collectionUpdate(input: $input) { collection { id } userErrors { field message } } }`, { input: { ...input, id } });
@@ -194,6 +195,11 @@ async function importCollections() {
       if (!userErrors(d.collectionCreate, c.handle)) continue;
       id = d.collectionCreate.collection.id;
       console.log(`  + ${c.title} (${ids.length} products)`);
+    }
+    if (ids.length > 1) {
+      const moves = ids.map((pid, i) => ({ id: pid, newPosition: String(i) }));
+      const r = await gql(`mutation($id: ID!, $moves: [MoveInput!]!) { collectionReorderProducts(id: $id, moves: $moves) { userErrors { field message } } }`, { id, moves });
+      userErrors(r.collectionReorderProducts, `${c.handle} order`);
     }
     await publish(id);
   }

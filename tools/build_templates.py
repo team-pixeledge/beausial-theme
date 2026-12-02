@@ -159,13 +159,13 @@ def product_list(sid, collection, title, subtitle):
     hdr_blocks['settings'].update({'horizontal_alignment': 'space-between', 'vertical_alignment': 'center'})
     title_id, button_id = hdr_blocks['block_order']
     hdr_blocks['blocks'][title_id]['settings'].update({
-        'text': f'<h3><strong>{title}</strong></h3>', 'type_preset': 'custom' if False else 'h4',
+        'text': f'<h3><strong>{title}</strong></h3>', 'type_preset': 'custom',
         'font': 'var(--font-heading--family)', 'font_size': '1.5rem', 'case': 'uppercase', 'wrap': 'balance',
         'line_height': 'tight',
     })
     hdr_blocks['blocks']['product_description'] = {
         'type': '_product-list-text',
-        'settings': {'text': f'<p>{subtitle}</p>', 'type_preset': 'paragraph', 'font': 'var(--font-body--family)',
+        'settings': {'text': f'<p>{subtitle}</p>', 'type_preset': 'custom', 'font': 'var(--font-body--family)',
                      'font_size': '0.875rem', 'case': 'none', 'wrap': 'pretty', 'line_height': 'tight'},
         'blocks': {},
     }
@@ -176,8 +176,8 @@ def product_list(sid, collection, title, subtitle):
     card['settings']['product_card_gap'] = 5
     gallery_id, title_block, price_id = card['block_order']
     card['blocks'][gallery_id]['settings'].update({'image_ratio': 'portrait', 'border_radius': 8})
-    card['blocks'][title_block]['settings'].update({'font': 'var(--font-heading--family)', 'font_size': '1rem'})
-    card['blocks'][price_id]['settings'].update({'font': 'var(--font-body--family)', 'font_size': '1rem'})
+    card['blocks'][title_block]['settings'].update({'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1rem', 'line_height': 'tight'})
+    card['blocks'][price_id]['settings'].update({'type_preset': 'custom', 'font': 'var(--font-body--family)', 'font_size': '1rem'})
 
     s['settings'].update({
         'collection': collection, 'layout_type': 'carousel', 'carousel_on_mobile': True,
@@ -210,6 +210,19 @@ product_list('product_list_8kqHpy', 'the-ordinary', 'The Ordinary', 'Your skinca
 add('collection_list_W7XHmC', {
     'type': 'collection-list',
     'blocks': {
+        'static-collection-card': {
+            'type': '_collection-card', 'static': True,
+            'settings': {'horizontal_alignment': 'center', 'vertical_alignment': 'flex-start', 'placement': 'below_image', 'border': 'none', 'border_radius': 0},
+            'blocks': {
+                'collection-card-image': {'type': '_collection-card-image', 'static': True, 'settings': {'image_ratio': 'portrait', 'border_radius': 8}, 'blocks': {}},
+                'collection-title': {'type': 'collection-title', 'settings': {
+                    'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '0.75rem', 'case': 'uppercase',
+                    'line_height': 'tight', 'letter_spacing': 'tight', 'wrap': 'balance', 'width': 'fit-content', 'alignment': 'center',
+                    'background': True, 'background_color': '#ffffff',
+                    'padding-block-start': 4, 'padding-block-end': 4, 'padding-inline-start': 8, 'padding-inline-end': 8}, 'blocks': {}},
+            },
+            'block_order': ['collection-title'],
+        },
         'heading': {
             'type': 'text',
             'settings': {'text': '<p>Shop By Concern</p>', 'type_preset': 'custom', 'font': 'var(--font-heading--family)',
@@ -232,10 +245,10 @@ add('marquee_RFHz7m', {
     'type': 'marquee',
     'blocks': {'text': {'type': 'text', 'settings': {
         'text': '<p>🔥 12.12. MEGA SALE | 🎁 FREE WINTER GIFT | 🏷️ UPTO 40% OFF | 🚚 FREE DELIVERY OVER Rs.2999+</p>',
-        'type_preset': 'custom', 'font': 'var(--font-accent--family)', 'font_size': '1rem', 'case': 'uppercase',
-        'wrap': 'nowrap', 'width': 'fit-content'}}},
+        'type_preset': 'custom', 'font': 'var(--font-heading--family)', 'font_size': '1.25rem', 'case': 'uppercase',
+        'wrap': 'nowrap', 'width': 'fit-content', 'text_color': '#ffffff'}}},
     'block_order': ['text'],
-    'settings': {'background_color': RED, 'padding-block-start': 10, 'padding-block-end': 10, 'gap_between_elements': 20},
+    'settings': {'background_color': '#000cb4', 'padding-block-start': 10, 'padding-block-end': 10, 'gap_between_elements': 20},
 })
 
 product_list('product_list_7DNyKw', 'haircare', 'Haircare', 'Best Haircare essentials.')
