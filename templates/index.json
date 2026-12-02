@@ -16,7 +16,7 @@
           "type": "category",
           "settings": {
             "collection": "serums",
-            "image": "shopify://shop_images/Serum.png",
+            "image": "shopify://shop_images/Serum.jpg",
             "title": "Serums"
           }
         },
@@ -24,7 +24,7 @@
           "type": "category",
           "settings": {
             "collection": "face-wash",
-            "image": "shopify://shop_images/Face_Wash.png",
+            "image": "shopify://shop_images/Face_Wash.jpg",
             "title": "Face Wash"
           }
         },
@@ -32,7 +32,7 @@
           "type": "category",
           "settings": {
             "collection": "cleansers",
-            "image": "shopify://shop_images/Cleansers.png",
+            "image": "shopify://shop_images/Cleansers.jpg",
             "title": "Cleansers"
           }
         },
@@ -40,7 +40,7 @@
           "type": "category",
           "settings": {
             "collection": "sunscreen",
-            "image": "shopify://shop_images/Sunscreen.png",
+            "image": "shopify://shop_images/Sunscreen.jpg",
             "title": "Sunscreen"
           }
         },
@@ -48,7 +48,7 @@
           "type": "category",
           "settings": {
             "collection": "moisturizers",
-            "image": "shopify://shop_images/Moisturizers.png",
+            "image": "shopify://shop_images/Moisturizers.jpg",
             "title": "Moisturizers"
           }
         },
@@ -56,7 +56,7 @@
           "type": "category",
           "settings": {
             "collection": "korean-beauty",
-            "image": "shopify://shop_images/Korean_Beauty.png",
+            "image": "shopify://shop_images/Korean_Beauty.jpg",
             "title": "Korean Beauty"
           }
         },
@@ -64,7 +64,7 @@
           "type": "category",
           "settings": {
             "collection": "best-sellers",
-            "image": "shopify://shop_images/Best_Sellers.png",
+            "image": "shopify://shop_images/Best_Sellers.jpg",
             "title": "Best Sellers"
           }
         },
@@ -72,7 +72,7 @@
           "type": "category",
           "settings": {
             "collection": "dermatologist-recommended",
-            "image": "shopify://shop_images/Dermatologist_Recommended.png",
+            "image": "shopify://shop_images/Dermatologist_Recommended.jpg",
             "title": "Dermatologist Recommended"
           }
         }
@@ -95,7 +95,7 @@
         "slide_0": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Free_Lip_Balm_Gift_Promotional_Banner.webp",
+            "image": "shopify://shop_images/Free_Lip_Balm_Gift_Promotional_Banner.jpg",
             "alt": "Free lip balm gift with your order",
             "link": "/collections/all-products"
           }
@@ -103,7 +103,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Skincare_banner_5cd996c9-e948-4e85-b5bf-9333bbd05493.webp",
+            "image": "shopify://shop_images/Skincare_banner_5cd996c9-e948-4e85-b5bf-9333bbd05493.jpg",
             "alt": "Skincare sale",
             "link": "/collections/skincare"
           }
@@ -111,7 +111,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Haircare_Banner.webp",
+            "image": "shopify://shop_images/Haircare_Banner.jpg",
             "alt": "Haircare sale",
             "link": "/collections/haircare"
           }
@@ -135,7 +135,7 @@
           "type": "image",
           "name": "12.12 Mega Sale",
           "settings": {
-            "image": "shopify://shop_images/BEAUSIAL_12.12_Mega_Sale_1.webp",
+            "image": "shopify://shop_images/BEAUSIAL_12.12_Mega_Sale_1.jpg",
             "link": "/collections/all-products",
             "image_ratio": "adapt",
             "width": "fill",
@@ -164,7 +164,7 @@
           "type": "image",
           "name": "Korean Beauty flat 30% off",
           "settings": {
-            "image": "shopify://shop_images/Korean_Beauty_Flat_30_Off.webp",
+            "image": "shopify://shop_images/Korean_Beauty_Flat_30_Off.jpg",
             "link": "/collections/korean-beauty",
             "image_ratio": "adapt",
             "width": "fill",

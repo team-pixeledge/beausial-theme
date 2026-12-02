@@ -3,7 +3,7 @@ to match beausial.com's live layout, using stock Horizon section/block structure
 plus the five ported custom sections. Run from the repo root:
     python3 tools/build_templates.py
 """
-import copy, json, pathlib
+import copy, json, pathlib, subprocess
 
 THEME = pathlib.Path(__file__).resolve().parent.parent
 HEADER_NOTE = '''/*
@@ -19,8 +19,11 @@ HEADER_NOTE = '''/*
 RED, INK, BLACK = '#e91b0b', '#111111', '#000000'
 
 
+STOCK_COMMIT = '35ae798'  # stock Horizon 4.5.0 (files were under theme/ then) — always build from it, so re-runs give the same output
+
+
 def load(rel):
-    t = (THEME / rel).read_text()
+    t = subprocess.run(['git', '-C', str(THEME), 'show', f'{STOCK_COMMIT}:theme/{rel}'], check=True, capture_output=True, text=True).stdout
     return json.loads(t[t.index('{'):])
 
 
@@ -29,8 +32,14 @@ def save(rel, data):
     print('wrote', rel)
 
 
+# Shopify stores many uploads as .jpg; tools/file-names.json (from
+# scripts/demo-store/file-names.mjs) maps each original name to the stored one.
+_FILE_NAMES_PATH = THEME / 'tools' / 'file-names.json'
+FILE_NAMES = json.loads(_FILE_NAMES_PATH.read_text()) if _FILE_NAMES_PATH.exists() else {}
+
+
 def img(filename):
-    return f'shopify://shop_images/{filename}'
+    return f'shopify://shop_images/{FILE_NAMES.get(filename, filename)}'
 
 
 # ----------------------------------------------------------------------------- header
@@ -259,7 +268,7 @@ footer_group['sections']['footer'] = {
             'type': 'group',
             'settings': {'content_direction': 'column', 'gap': 12, 'width': 'fill'},
             'blocks': {
-                'logo': {'type': 'logo', 'settings': {'unit': 'pixel', 'pixel_height': 35}, 'blocks': {}},
+                'logo': {'type': 'logo', 'settings': {'unit': 'pixel', 'pixel_height': 32}, 'blocks': {}},
                 'about_text': text("<p><strong>Beausial</strong> is Pakistan's online store for skincare and haircare. Order easily, pay on delivery.</p>"),
                 'contact_heading': text('<h3>Contact Us</h3>', type_preset='h4'),
                 'contact_text': text('<p>Phone: <a href="tel:+923438153682">03438153682</a><br>WhatsApp: <a href="https://wa.me/923438153682">+923438153682</a><br>Email: <a href="mailto:contact.beausial@gmail.com">contact.beausial@gmail.com</a></p>'),
