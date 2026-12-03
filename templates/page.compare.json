@@ -32,8 +32,8 @@
           "type": "gauge",
           "settings": {
             "label": "Product page \u00b7 phone",
-            "live_score": 78,
-            "new_score": 86
+            "live_score": 76,
+            "new_score": 92
           }
         },
         "g_d_home": {
@@ -76,10 +76,10 @@
           "settings": {
             "label": "Product page on a phone",
             "axis": 10,
-            "live_first": 1.8,
-            "live_main": 4.5,
-            "new_first": 2.1,
-            "new_main": 3.6
+            "live_first": 2.5,
+            "live_main": 5.0,
+            "new_first": 2.2,
+            "new_main": 3.0
           }
         },
         "h_hood": {
@@ -104,8 +104,8 @@
           "type": "metric",
           "settings": {
             "label": "Product photo appears (product page, phone)",
-            "live_value": 4.5,
-            "new_value": 3.6,
+            "live_value": 5.0,
+            "new_value": 3.0,
             "unit": " s",
             "lower_is_better": true
           }
@@ -136,8 +136,9 @@
           "type": "metric",
           "settings": {
             "label": "Product page download size (phone)",
-            "live_value": 3606,
-            "new_value": 2737,
+            "help": "Buy it now no longer loads Shopify's wallet script; the sign-in script loads only when the account icon is tapped.",
+            "live_value": 3493,
+            "new_value": 2047,
             "unit": " KB",
             "lower_is_better": true
           }
@@ -184,13 +185,13 @@
             "same_title": "Stays the same",
             "same_items": "<ul><li>Design, colours (#E91B0B red), fonts and logo</li><li>All home sections: category circles, banners, Trending, Shop by Concern, Why Beausial</li><li>Product page: % OFF price, trust icons, 5% banner, FAQs</li><li>Menus, footer, collections, search and cart pages</li><li>Your apps: Judge.me reviews, Foxr side cart, WhatsApp button</li><li>Products, prices, checkout and Cash on Delivery</li></ul>",
             "better_title": "Improved",
-            "better_items": "<ul><li>Main banner on phones 9.0 s \u2192 2.9 s: more shoppers see the sale before leaving</li><li>Phone speed score 69 \u2192 90 (home), 78 \u2192 86 (product)</li><li>Page no longer freezes while loading (125 ms \u2192 6 ms)</li><li>Lighter product cards and pages (product page about 0.9 MB smaller)</li><li>No extra Google Fonts download: category labels use the theme font</li><li>One clean theme kept in GitHub: every change recorded and reversible (live theme is \"Copy of Copy of Horizon\")</li><li>Banners, links and texts of the custom sections editable in the theme editor</li></ul>"
+            "better_items": "<ul><li>Main banner on phones 9.0 s \u2192 2.9 s: more shoppers see the sale before leaving</li><li>Phone speed score 69 \u2192 90 (home), 76 \u2192 92 (product)</li><li>Page no longer freezes while loading (125 ms \u2192 6 ms)</li><li>Lighter pages: the product page downloads about 1.4 MB less (3.5 MB \u2192 2.0 MB)</li><li>Same red Buy it now, straight to checkout, without Shopify's 85 KB wallet script; sign-in loads only when the account icon is tapped</li><li>No extra Google Fonts download: category labels use the theme font</li><li>One clean theme kept in GitHub: every change recorded and reversible (live theme is \"Copy of Copy of Horizon\")</li><li>Banners, links and texts of the custom sections editable in the theme editor</li></ul>"
           }
         },
         "n_method": {
           "type": "note",
           "settings": {
-            "text": "<p><strong>How this was measured:</strong> Google Lighthouse 12.8 on 2 Dec 2026, median of 3 runs per page (phone: Google's slow-4G mobile test; desktop: Google's desktop test). Live = beausial.com, proposed = the same products and content on the demo store.</p><p><strong>Please note:</strong> the demo store does not have the three apps installed yet (Judge.me, Foxr cart drawer, WhatsApp button); the live site does. We will re-measure once they are installed. The demo store is password-protected, which makes its server slightly slower than the live one. The home page download size is about the same on both (3.1\u20133.3 MB), much of it Shopify's own checkout preloading.</p>"
+            "text": "<p><strong>How this was measured:</strong> Google Lighthouse 12.8 on 2 Dec 2026, median of 3 runs per page (phone: Google's slow-4G mobile test; desktop: Google's desktop test). Product page on a phone: 3 Dec 2026, median of 5 rounds, live and proposed tested alternately. Live = beausial.com, proposed = the same products and content on the demo store.</p><p><strong>Please note:</strong> the demo store does not have the three apps installed yet (Judge.me, Foxr cart drawer, WhatsApp button); the live site does. We will re-measure once they are installed. The demo store is password-protected, which makes its server slightly slower than the live one. The home page download size is about the same on both (3.1\u20133.3 MB), much of it Shopify's own checkout preloading.</p>"
           }
         }
       },
