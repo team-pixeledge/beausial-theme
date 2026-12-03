@@ -85,12 +85,12 @@
     <div
       class="account-button header-actions__action{% if display_style == 'text' %} account-button--text{% endif %} color-custom-popover"
     >
-      <shopify-account
-        menu="{{ customer_account_menu }}"
-        {% if account_actions_style != blank %}
-          style="{{ account_actions_style }}"
-        {% endif %}
-      >
+      {%- comment -%}
+        Beausial: Shopify adds its account script (~40 KB) to every page that renders the
+        account web component. Render the same icon as a plain button instead, and create
+        the real component (and load its script) on the first hover / focus / tap.
+      {%- endcomment -%}
+      {%- capture account_slots -%}
         {% if customer %}
           <div class="account-button__fallback"></div>
         {% else %}
@@ -109,7 +109,24 @@
             {{ account_icon }}
           </span>
         {% endif %}
-      </shopify-account>
+      {%- endcapture -%}
+      <button
+        type="button"
+        class="button-unstyled account-button__lazy"
+        data-account-lazy
+        data-menu="{{ customer_account_menu }}"
+        data-account-url="{{ routes.account_url }}"
+        {% if account_actions_style != blank %}
+          style="{{ account_actions_style }}"
+        {% endif %}
+        aria-label="{{ 'content.account_title' | t }}"
+      >
+        {% if display_style != 'icon' %}
+          <span class="account-button__text header-actions__text-style mobile:hidden">{{ 'content.account_title' | t }}</span>
+        {% endif %}
+        <span class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">{{ account_icon }}</span>
+      </button>
+      <template data-account-slots>{{ account_slots }}</template>
     </div>
   {% endif %}
 
@@ -144,6 +161,59 @@
     data-testid="cart-count-live-region"
   ></span>
 </header-actions>
+
+{%- if shop.customer_accounts_enabled -%}
+  <script>
+    (function () {
+      if (window.__beausialAccountLazy) return;
+      window.__beausialAccountLazy = true;
+      var SCRIPT = 'https://cdn.shopify.com/storefront/web-components/account.js';
+      function loadScript() {
+        if (document.querySelector('script[src="' + SCRIPT + '"]')) return;
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = SCRIPT;
+        s.crossOrigin = 'anonymous';
+        document.head.appendChild(s);
+      }
+      // Swap the stand-in button for Shopify's account component and load its script.
+      function upgrade(button, open) {
+        if (!button || !button.isConnected) return;
+        var slots = button.nextElementSibling;
+        var account = document.createElement('shopify' + '-account');
+        account.setAttribute('menu', button.dataset.menu || '');
+        if (button.getAttribute('style')) account.setAttribute('style', button.getAttribute('style'));
+        if (slots && slots.matches('template[data-account-slots]')) { account.appendChild(slots.content.cloneNode(true)); slots.remove(); }
+        button.replaceWith(account);
+        loadScript();
+        if (!open) return;
+        // The component builds its own button (in its shadow DOM) a moment after it is
+        // defined; wait for that button, then open it. If it never appears, go to the
+        // account page instead so the tap still does something.
+        var started = Date.now();
+        (function openWhenReady() {
+          var inner = account.shadowRoot && account.shadowRoot.querySelector('button[aria-haspopup], button');
+          if (inner) { inner.click(); return; }
+          if (Date.now() - started > 3000) { window.location.href = button.dataset.accountUrl; return; }
+          setTimeout(openWhenReady, 50);
+        })();
+      }
+      // Hover / focus / touch only start downloading the script; the swap happens on the tap,
+      // so that tap is never lost.
+      function warm(event) {
+        var button = event.target.closest && event.target.closest('[data-account-lazy]');
+        if (button) loadScript();
+      }
+      document.addEventListener('pointerover', warm, { passive: true });
+      document.addEventListener('focusin', warm);
+      document.addEventListener('touchstart', warm, { passive: true });
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-account-lazy]');
+        if (button) { event.preventDefault(); upgrade(button, true); }
+      });
+    })();
+  </script>
+{%- endif -%}
 
 <script
   type="module"

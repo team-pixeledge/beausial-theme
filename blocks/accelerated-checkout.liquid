@@ -2,6 +2,13 @@
   This block is used to display the accelerated checkout button.
   Intended for product-form.liquid block.
 
+  Beausial: instead of Shopify's dynamic checkout button ({{ form | payment_button }}),
+  which loads ~85 KB of wallet script plus a stylesheet that delays the first paint, this
+  renders a plain "Buy it now" button. It sends the shopper straight to checkout with just
+  this product (Shopify cart permalink /cart/<variant>:<quantity>), the same as the
+  unbranded dynamic button beausial.com shows (COD store, no wallets). Set "Use Shopify's
+  dynamic checkout button" to go back to the original.
+
   @param {string} can_add_to_cart - Whether the product can be added to the cart
   @param form_obj - The form object
 
@@ -18,7 +25,19 @@
 
 {% capture accelerated_checkout_button %}
   {% if product != blank and form_obj != blank %}
-    {{ form_obj | payment_button }}
+    {%- if block.settings.use_dynamic_checkout -%}
+      {{ form_obj | payment_button }}
+    {%- else -%}
+      <button
+        type="button"
+        class="button buy-now-button"
+        data-buy-now
+        data-cart-url="{{ routes.cart_url }}"
+        data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+      >
+        {{ block.settings.label | default: 'Buy it now' }}
+      </button>
+    {%- endif -%}
   {% endif %}
 {% endcapture %}
 
@@ -40,9 +59,49 @@
 
 {% render 'buy-buttons-styles' %}
 
+{%- unless block.settings.use_dynamic_checkout -%}
+  <style>
+    .buy-now-button { width: 100%; min-height: var(--height-buy-buttons); }
+  </style>
+  <script>
+    (function () {
+      if (window.__beausialBuyNow) return;
+      window.__beausialBuyNow = true;
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-buy-now]');
+        if (!button) return;
+        var scope = button.closest('product-form-component') || document;
+        var form = scope.querySelector('form[action*="/cart/add"]');
+        var idInput = form && form.querySelector('[name="id"]');
+        var variantId = (idInput && idInput.value) || button.dataset.variantId;
+        var qtyInput = (form && (form.querySelector('[name="quantity"]') || (form.id && document.querySelector('[name="quantity"][form="' + form.id + '"]')))) || scope.querySelector('[name="quantity"]');
+        var quantity = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
+        button.setAttribute('aria-busy', 'true');
+        button.disabled = true;
+        // Cart permalink: a checkout with just this item, like Shopify's own "Buy it now".
+        window.location.href = button.dataset.cartUrl + '/' + variantId + ':' + quantity;
+      });
+      // Re-enable if the shopper comes back with the browser's back button.
+      window.addEventListener('pageshow', function () {
+        document.querySelectorAll('[data-buy-now][aria-busy]').forEach(function (b) { b.disabled = false; b.removeAttribute('aria-busy'); });
+      });
+    })();
+  </script>
+{%- endunless -%}
+
 {% schema %}
 {
   "name": "t:names.accelerated_checkout",
-  "tag": null
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Button label", "default": "Buy it now" },
+    {
+      "type": "checkbox",
+      "id": "use_dynamic_checkout",
+      "label": "Use Shopify's dynamic checkout button",
+      "info": "Shows Shop Pay / wallet buttons but loads about 85 KB of extra script on every product page.",
+      "default": false
+    }
+  ]
 }
 {% endschema %}
